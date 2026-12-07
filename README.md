@@ -2,7 +2,7 @@
 
 Public pages, served by GitHub Pages at https://ayan-banday.github.io/sites/
 
-- `semester-2-learning-plan/`: Semester 2 learning plan, Ash's 8-slide plan for Shraddha Ma'am and Sujay sir: the courses and how each is learned, the 15 skills, the routine, the gap loop, progress levels and the two asks. Laptop: click for full screen, arrow keys; phone: one portrait column.
+- `semester-2-learning-plan/`: Semester 2 learning plan, Ash's 8-slide plan for Shradha Ma'am and Sujay sir: the courses and how each is learned, the 15 skills, the routine, the gap loop, progress levels and the two asks. Laptop: click for full screen, arrow keys; phone: one portrait column.
 - `chatform-power-of-storytelling/`: chatform, The Power of Storytelling, a horizontal-scroll pitch for the English CA-4 storytelling assessment (Ring Eyes characters, arrow keys to present).
 - `flairee-wear-your-confidence/`: FLAIREE – Wear Your Confidence, a phone-first menswear prototype for sizes 2XL to 6XL: shop, try on, size guide, fabrics, occasion planner, colour matcher, cart and checkout.
 - `internship-updates-ayan/`: Internship Updates (ayan), Ash's internship pitch to Shradha Ma'am: on a phone a short summary that sends her to her iPad; on an iPad a tap-to-open page with six animated screens and the ask to meet this week.
@@ -14,7 +14,7 @@ Public pages, served by GitHub Pages at https://ayan-banday.github.io/sites/
 - `nvidia-talk-study-guide/`: Nvidia Talk Study Guide, a phone page with everything needed to give the Budget Is a Risk Plan talk: terms, numbers, what to say and likely questions, slide by slide.
 - `budget-is-a-risk-plan/`: Budget Is a Risk Plan, an 8-slide full-screen class talk on how Nvidia budgets, read through Howard Marks's pendulum (arrow keys or a clicker; F for full screen).
 - `udyaan-onboarding-updated/`: Udyaan Onboarding, Updated, a tear-off calendar for the team: one question per page on what students get, trophies and money, simpler feedback, teams of two, and testing in batches of 5.
-- `udyaan-course-update/`: Udyaan Course Update, for Dr. Shraddha Kanwar: one student's six weeks, how her rubric points are built into the course, and how to try it (a phone swipe-through and a laptop page).
+- `udyaan-course-update/`: Udyaan Course Update, for Dr. Shradha Kanwar: one student's six weeks, how her rubric points are built into the course, and how to try it (a phone swipe-through and a laptop page).
 - `udyaan-14-days/`: Updated 14-Day Onboarding Plan for Udyaan, a tear-off wall calendar for the team: one page per phase, tap to tear.
 - `udyaan-14-days/plain/`: Udyaan 14 Days, the earlier plain phone page (simplified onboarding and the incentive test). Add #edit to the link to edit it in the browser.
 - `reliability-before-speed/`: Reliability Before Speed, an 18-sheet class presentation on business ethics from an interview with founder Mario Ronci (arrow keys on a laptop, one scrolling page on a phone).
