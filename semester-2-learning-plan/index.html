@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semester 2 learning plan</title>
+<meta name="description" content="Ayan Banday's Semester 2 learning plan: what I'm learning, how I'll manage the degree and my design school work, and how my professors can help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gaegu:wght@700&display=swap">
+<style>
+:root{
+  --paper:#FCF2EE; --paper2:#F4E7E3; --line:#ECDCD6; --ink:#12212C; --muted:#4F5D68;
+  --blue:#12354E; --sienna:#BB7125; --fill:#F6C69F; --card:#FFFAF7; --edge:#C9B5AC; --soft:#EDE5E2;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow:hidden;height:100vh}
+h1,h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-0.005em}
+h1{font-size:52px;line-height:1.08}
+h2{font-size:42px;line-height:1.1}
+p{margin:0}
+b{font-weight:700}
+.lede{font-size:20px;line-height:1.45;max-width:1060px}
+.hand{font-family:Gaegu,'Comic Sans MS',cursive;font-weight:700}
+.hl{background:linear-gradient(transparent 55%, var(--fill) 55%)}
+.muted{color:var(--muted)}
+.kicker{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.num{display:none}
+svg{display:block}
+.char{display:block;height:auto}
+.phone{display:none}
+
+/* ---------- deck stage ---------- */
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%;transform:translate(-50%,-50%)}
+.slide{position:absolute;inset:0;width:1280px;height:720px;padding:40px 72px 34px;display:flex;flex-direction:column;gap:14px;overflow:hidden;visibility:hidden;background:var(--paper)}
+.slide.active{visibility:visible}
+
+/* chrome */
+.chrome{position:fixed;right:14px;bottom:12px;display:flex;align-items:center;gap:4px;z-index:5;color:var(--muted);font-size:15px;opacity:.55;transition:opacity .2s}
+.chrome:hover,.chrome:focus-within{opacity:1}
+.chrome button{appearance:none;border:0;background:transparent;color:var(--ink);width:34px;height:34px;border-radius:6px;display:grid;place-items:center;cursor:pointer;padding:0}
+.chrome button:hover{background:var(--paper2)}
+.chrome button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.chrome .count{min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+#prompt{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;font-size:15px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;pointer-events:none;transition:opacity .3s}
+#prompt.gone{opacity:0}
+
+/* ---------- slide 1 ---------- */
+.s1{padding:44px 72px 36px;gap:14px}
+.s1 h1{max-width:880px}
+.s1 .lede{font-size:21px;max-width:860px}
+.short{display:flex;flex-direction:column;gap:6px;max-width:880px;margin-top:2px}
+.short .kicker{font-size:13px}
+.short p{font-size:17px;line-height:1.4}
+.flow1{display:flex;align-items:center;margin-top:8px}
+.flow1 .pair{display:flex;flex-direction:column;gap:12px;width:290px}
+.box{border:2px solid var(--edge);border-radius:4px;background:var(--card);padding:10px 18px;display:flex;flex-direction:column;justify-content:center}
+.box b{font-size:19px}
+.box span{font-size:16px;color:var(--muted);line-height:1.3}
+.flow1 .pair .box{min-height:70px}
+.flow1 .log{width:240px;min-height:92px;border-color:var(--ink);background:var(--paper2)}
+.flow1 .report{width:260px;min-height:92px;border:3px solid var(--sienna)}
+.join-v,.arrow-v{display:none}
+.me{position:absolute;right:66px;top:104px;width:180px;display:flex;flex-direction:column;align-items:center}
+.me .note{font-size:26px;line-height:1.05;text-align:center;transform:rotate(-4deg)}
+.c-cover{width:170px}
+
+/* ---------- slide 2 ---------- */
+.s2{padding:26px 72px 22px;gap:8px}
+.s2 h2{font-size:40px}
+.modes{font-size:15px;line-height:1.4;color:var(--muted);max-width:1136px}
+.modes b{color:var(--blue)}
+.s2 .cols{display:flex;gap:28px;align-items:flex-start}
+.courses{flex:0 0 726px;min-width:0}
+.crow{display:grid;grid-template-columns:524px 186px;column-gap:16px}
+.chead{padding-bottom:6px;border-bottom:2px solid var(--ink);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;align-items:end}
+.chead .l{color:var(--blue)} .chead .r{color:var(--sienna)}
+.course{padding:5px 0 6px;border-bottom:1px solid var(--line)}
+.course:last-child{border-bottom:0}
+.cname{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cname b{font-size:17px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.steps{display:flex;align-items:center;gap:3px;margin-top:4px}
+.step{flex:1 1 0;min-width:0;background:var(--card);border:1.5px solid var(--blue);border-radius:6px;padding:4px 8px;font-size:15px;line-height:1.2}
+.steps.two .step{flex:0 1 230px}
+.steps.one .step{flex:0 1 186px}
+.sa{flex-shrink:0;width:18px;height:10px}
+.check{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--muted);margin-top:4px}
+.cb{width:16px;height:16px;flex-shrink:0}
+.ds{background:var(--fill);border-radius:6px;padding:8px 11px;font-size:15px;line-height:1.3;display:flex;align-items:center;align-self:stretch;margin:5px 0 6px}
+.skills{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:11px}
+.skills .shead{font-weight:700;font-size:14px;letter-spacing:.05em;align-self:stretch;display:flex;align-items:flex-end;min-height:30px;text-transform:uppercase;color:var(--muted);padding-bottom:7px;border-bottom:2px solid var(--ink)}
+.skill{border-left:3px solid var(--edge);padding:1px 0 1px 13px}
+.skill b{font-size:17px;display:block;line-height:1.25}
+.skill .end{font-size:15px;line-height:1.3;margin-top:2px}
+.skill .thru{font-size:15px;line-height:1.3;color:var(--muted);margin-top:3px}
+
+/* ---------- slide 3 (one month) ---------- */
+.s3{gap:14px}
+.month{position:relative;display:grid;grid-template-columns:repeat(4,1fr);column-gap:32px;margin-top:34px}
+.month .rail{position:absolute;left:0;right:0;top:166px;height:20px}
+.wk{display:flex;flex-direction:column;position:relative}
+.wk .scene{height:150px;display:flex;align-items:flex-end;justify-content:center}
+.wk .scene svg{width:230px;height:144px}
+.wk .stopdot{height:36px}
+.wk p{font-size:17px;line-height:1.5;margin-top:6px}
+.mfoot{display:flex;gap:40px;align-items:center;margin-top:40px}
+.evidence{border:3px solid var(--sienna);border-radius:4px;background:var(--card);padding:14px 20px;font-size:17px;line-height:1.4;max-width:560px}
+.evidence b{display:block;font-size:17px}
+.gnote{font-size:15px;line-height:1.45;color:var(--muted)}
+
+/* ---------- slide 4 (bubbles) ---------- */
+.s4{gap:10px}
+.s4 .big{font-size:24px;line-height:1.35;font-weight:700;max-width:1136px}
+.s4 .sub{font-size:16px;line-height:1.45;color:var(--muted)}
+.s4 .sub b{color:var(--ink)}
+.groups{display:flex;gap:16px;margin-top:6px}
+.grp{flex:1 1 0;min-width:0;position:relative;border:2px dashed var(--edge);border-radius:16px;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.grp .gl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.prio{position:absolute;top:-14px;right:14px;background:var(--card);border:2px solid var(--sienna);border-radius:999px;padding:2px 11px;font-size:14px;font-weight:700;color:var(--ink);transform:rotate(2deg)}
+.bubbles{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:232px;justify-content:center}
+.brow{display:flex;gap:6px;justify-content:center;align-items:center}
+.bub{border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.12;flex-shrink:0}
+.bub.L{width:128px;height:128px;font-size:16px;font-weight:700;padding:8px}
+.bub.S{width:114px;height:114px;font-size:15px;padding:4px}
+.g-m .bub{background:var(--soft);border:2px solid #A99A93}
+.g-s .bub{background:var(--fill);border:3px solid var(--sienna)}
+.g-t .bub{background:transparent;border:2px solid var(--ink)}
+.grp .gf{align-self:stretch;border-top:1px solid var(--line);padding:9px 8px 0;font-size:15px;line-height:1.4;text-align:center}
+.s4 .under{font-size:16px;line-height:1.45;margin-top:4px}
+
+/* ---------- slide 5 (routine) ---------- */
+.rt{display:flex;gap:36px;align-items:center;margin-top:18px}
+.dialwrap{position:relative;flex:0 0 500px}
+.dialwrap svg{width:500px;height:auto}
+.wlabels span{position:absolute;transform:translate(-50%,-50%);font-size:15px;color:var(--muted)}
+.dcentre{position:absolute;left:42.7%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.dcentre .t{font-family:Fraunces,serif;font-weight:600;font-size:28px;line-height:1.1}
+.dcentre .s{font-size:16px;color:var(--muted)}
+.fastlabel{position:absolute;left:88.5%;top:28.8%;transform:translate(-50%,-50%) rotate(6deg);font-size:25px;color:var(--sienna);white-space:nowrap}
+.legend{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.li{display:flex;gap:16px;align-items:flex-start}
+.li .mk{flex:0 0 30px;display:flex;justify-content:center;padding-top:4px}
+.li b{font-size:19px;display:block}
+.li p{font-size:17px;line-height:1.45}
+.li.fast{padding-top:12px;border-top:1px solid var(--line)}
+
+/* ---------- slide 6 (gap loop) ---------- */
+.s6{gap:12px;padding:36px 72px 28px}
+.s6 .lede{font-size:19px}
+.loop{position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:134px 186px;column-gap:24px}
+.ring-d{position:absolute;left:0;top:0;width:1136px;height:320px;z-index:0;pointer-events:none;overflow:visible}
+.loop>*{position:relative;z-index:1}
+.loop>.ring-d,.loop>.ph-arrow{position:absolute}
+.loop .stop{grid-row:1}
+.stop b{font-size:17px;display:block}
+.stop p{font-size:16px;line-height:1.38}
+.pdot{display:none}
+.lnote{grid-row:2;grid-column:1;align-self:center;padding:0 0 0 30px;font-size:15px;line-height:1.45;color:var(--muted)}
+.lstu{grid-row:2;grid-column:2;align-self:center;display:flex;justify-content:center}
+.c-stuck{width:132px}
+.lmen{grid-row:2;grid-column:3;align-self:center;display:flex;align-items:center;gap:4px;margin-left:-84px}
+.lmen .note{font-size:25px;line-height:1.05;width:124px;transform:rotate(-3deg);text-align:center}
+.c-mentor{width:140px}
+.lproof{grid-row:2;grid-column:4 / 6;align-self:center;margin:10px 40px 0 14px;font-size:16px !important;border:3px solid var(--sienna);border-radius:4px;background:var(--card);padding:11px 16px;font-size:15px;line-height:1.4}
+.lproof b{font-size:16px}
+.worked{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.worked .wt{font-size:17px;font-weight:700;color:var(--blue)}
+.wline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);column-gap:24px;margin-top:6px}
+.wline .wrail{position:absolute;left:0;top:0;width:1136px;height:16px;overflow:visible}
+.wstep{padding-top:22px;font-size:16px;line-height:1.4}
+.wstep b{color:var(--blue)}
+
+/* ---------- slide 7 (progress) ---------- */
+.s7{gap:10px;padding:34px 72px 26px}
+.s7 .lede{font-size:19px}
+.s7 .check2{font-size:16px;line-height:1.45;color:var(--muted);max-width:1136px}
+.prog{display:flex;gap:30px;align-items:flex-start;margin-top:6px}
+.ladder{flex:0 0 800px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ladder .lh{width:640px;font-size:15px;color:var(--muted);text-align:center}
+.rungw{width:800px;display:flex;justify-content:flex-end;position:relative}
+.rungs{width:640px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rung{width:var(--w);border:2px solid var(--edge);border-radius:4px;background:var(--card);padding:7px 14px;position:relative}
+.rung.low{background:var(--paper2)}
+.rung.on{border:3px solid var(--sienna)}
+.rung b{font-size:17px;display:block;text-align:center}
+.rung .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15px;line-height:1.3;margin-top:2px}
+.rung .two span:first-child{color:var(--muted);text-align:right}
+.rung .two span:last-child{border-left:1px solid var(--line);padding-left:14px;font-style:italic}
+.marker{position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%);width:150px;display:flex;align-items:center;gap:6px}
+.marker span{font-size:15px;line-height:1.3;font-weight:700;text-align:right}
+.marker svg{flex-shrink:0}
+.pright{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
+.entry{border:2px solid var(--ink);border-radius:4px;background:var(--card);padding:12px 16px;display:flex;flex-direction:column;gap:5px;font-size:15px;line-height:1.35}
+.entry .lab{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lvl{border:3px solid var(--sienna);border-radius:4px;padding:1px 9px;font-weight:700}
+.three{display:flex;gap:10px;align-items:flex-end}
+.three p{font-size:15px;line-height:1.4}
+.c-look{width:92px;flex-shrink:0}
+
+/* ---------- slide 8 (ask) ---------- */
+.s8{gap:14px}
+.ask{display:flex;align-items:center;justify-content:center;margin-top:auto}
+.slip{position:relative;flex:0 0 880px;padding:66px 72px 70px;transform:rotate(-1deg)}
+.slip .paper{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.slip .item{position:relative;z-index:1;display:flex;gap:16px;align-items:flex-start}
+.slip .item+.item{margin-top:26px;padding-top:24px;border-top:1px dashed var(--edge)}
+.slip .n{font-family:Fraunces,serif;font-weight:600;font-size:42px;line-height:1;color:var(--blue);width:30px;flex-shrink:0}
+.slip .item p{font-size:30px;line-height:1.35;padding-top:4px}
+.slip .item .cb{width:24px;height:24px;margin-top:6px}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--muted)}
+
+/* =========================================================
+   PHONE: portrait and narrower than 900px. Stacked, scrolling.
+   ========================================================= */
+@media (max-width:899px) and (orientation:portrait){
+  body{overflow-x:hidden;overflow-y:auto;height:auto}
+  #stage{position:static;width:auto;height:auto;transform:none !important;left:auto;top:auto}
+  .slide,.slide.active{position:relative;inset:auto;width:auto;height:auto;visibility:visible;overflow:visible;padding:36px 16px 44px;gap:14px;border-bottom:1px solid var(--line)}
+  .chrome,#prompt{display:none}
+  .num{display:block}
+  .desk{display:none !important}
+  .phone{display:block}
+  h1{font-size:34px} h2{font-size:29px}
+  .lede,.s1 .lede,.s6 .lede,.s7 .lede{font-size:18px}
+
+  /* 1 */
+  .s1{padding-top:32px}
+  .me{position:static;width:auto;flex-direction:row;justify-content:center;align-items:flex-end;gap:2px;order:0}
+  .me .note{font-size:22px;width:130px;margin-bottom:40px}
+  .me .tick{transform:rotate(-70deg) scaleX(-1);margin-bottom:24px}
+  .c-cover{width:128px}
+  .short p{font-size:16px}
+  .flow1{flex-direction:column;align-items:stretch;margin-top:10px}
+  .flow1 .pair{flex-direction:row;width:auto;gap:10px}
+  .flow1 .pair .box{flex:1 1 0;min-width:0;padding:10px 12px}
+  .flow1 .pair .box span{font-size:15px}
+  .join-h,.arrow-h{display:none}
+  .join-v{display:block;width:100%;height:auto}
+  .arrow-v{display:block;margin:4px auto}
+  .flow1 .log,.flow1 .report{width:auto;min-height:0;padding:12px 16px}
+
+  /* 2 */
+  .s2 .cols{flex-direction:column;gap:30px}
+  .courses{flex:none;width:100%}
+  .crow{display:block}
+  .chead{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+  .steps,.steps.two,.steps.one{flex-direction:column;align-items:stretch;gap:2px}
+  .steps .step,.steps.two .step,.steps.one .step{flex:none}
+  .sa{transform:rotate(90deg);margin:4px auto}
+  .ds{margin:8px 0 2px}
+  .course{padding:12px 0 14px}
+  .skills{width:100%}
+
+  /* 3 */
+  .month{display:flex;flex-direction:column;gap:22px;padding-left:34px;margin-top:4px}
+  .month .rail{display:none}
+  .month::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;border-left:2px solid var(--blue)}
+  .wk .scene{height:auto;justify-content:flex-start}
+  .wk .scene svg{width:150px;height:94px}
+  .wk .stopdot{display:none}
+  .wk .pdot{display:block;position:absolute;left:-31px;top:4px;width:18px;height:18px}
+  .mfoot{flex-direction:column;align-items:stretch;gap:12px;margin-top:8px}
+
+  /* 4 */
+  .s4 .big{font-size:21px}
+  .groups{flex-direction:column;gap:26px}
+  .bubbles{min-height:0}
+  .bub.L{width:118px;height:118px;font-size:15px}
+  .bub.S{width:108px;height:108px;letter-spacing:-.01em}
+  .brow{gap:4px}
+  .brow{flex-wrap:wrap}
+
+  /* 5 */
+  .rt{flex-direction:column;align-items:stretch;gap:20px}
+  .dialwrap{flex:none;width:100%;max-width:430px;margin:0 auto}
+  .dialwrap svg{width:100%}
+  .fastlabel{font-size:22px}
+  .dcentre .t{font-size:24px}
+
+  /* 6 */
+  .loop{display:flex;flex-direction:column;gap:16px;padding:22px 22px 26px 46px}
+  .loop::before{content:"";position:absolute;left:14px;right:2px;top:0;bottom:0;border:3px solid var(--edge);border-radius:28px;z-index:0}
+  .ring-d{display:none}
+  .pdot{display:block;position:absolute;left:-41px;top:1px;width:22px;height:22px}
+  .ph-arrow{display:block;position:absolute;z-index:1}
+  .loop .s1o{order:1}.loop .lnote{order:2}.loop .s2o{order:3}.loop .lstu{order:4}.loop .s3o{order:5}.loop .lmen{order:6}.loop .s4o{order:7}.loop .s5o{order:8}.loop .lproof{order:9}
+  .lnote{padding:0}
+  .lstu{justify-content:flex-start}
+  .lmen{margin-left:0;justify-content:flex-start}
+  .lmen .note{width:130px}
+  .c-stuck{width:100px}
+  .c-mentor{width:108px}
+  .lproof{margin:0}
+  .wline{display:flex;flex-direction:column;gap:14px;padding-left:34px}
+  .wline .wrail{display:none}
+  .wline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;border-left:2px solid var(--blue)}
+  .wstep{padding-top:0;position:relative}
+  .wstep .pdot{left:-33px;top:2px;width:16px;height:16px}
+
+  /* 7 */
+  .prog{flex-direction:column;gap:24px}
+  .ladder{flex:none;width:100%;align-items:stretch}
+  .ladder .lh{width:auto}
+  .rungw{width:100%;flex-direction:column;align-items:center}
+  .rungs{width:100%}
+  .rung{width:var(--wp)}
+  .rung .two{grid-template-columns:1fr;gap:2px;text-align:center}
+  .rung .two span:first-child{text-align:center}
+  .rung .two span:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:3px}
+  .marker{position:static;transform:none;width:auto;margin:6px -14px -7px;padding:6px 10px;justify-content:center;flex-direction:row-reverse;border-top:1px dashed var(--sienna);background:var(--card)}
+  .marker svg{transform:rotate(-90deg)}
+  .marker span{text-align:left}
+  .c-look{width:84px}
+
+  /* 8 */
+  .ask{flex-direction:column;align-items:stretch;gap:30px;margin-top:6px}
+  .slip{flex:none;padding:38px 22px 40px;transform:none}
+  .slip .item p{font-size:17px}
+  .slip .n{font-size:30px;width:22px}
+  .slip .item .cb{display:none}
+}
+.ph-arrow{display:none}
+@media (max-width:899px) and (orientation:portrait){ .ph-arrow{display:block} }
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Semester 2 learning plan">
+
+<!-- ============ 1 COVER ============ -->
+<section class="slide s1 active" data-n="1" aria-label="Slide 1 of 8">
+  <div class="kicker">SEMESTER 2 LEARNING PLAN</div>
+  <h1>How will I learn this semester, and how can you help?</h1>
+  <p class="lede">I'm learning in two places this semester: the BBA, and my design school work. This is how I'll manage both, and how you'll see it working.</p>
+  <div class="me">
+    <div class="note hand">me, learning in two places</div>
+    <svg class="tick" width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><path d="M14 4 Q10 26 36 34 M28 26 L37 34 L26 38" fill="none" stroke="#12212C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="-150 -175 300 310" class="char c-cover" role="img" aria-label="A student who just got it"><ellipse cx="0" cy="118" rx="70" ry="10" fill="#12212C" opacity="0.12"></ellipse><path d="M0 -30 Q-2 -56 -22 -58" fill="none" stroke="#12212C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-80 34 Q-80 16 -62 16 H-30 V96 H-62 Q-80 96 -80 78 Z" fill="#BB7125" stroke="#12212C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><path d="M-80 34 Q-80 16 -62 16 H-30 V96 H-62 Q-80 96 -80 78 Z" fill="none" stroke="#12212C" stroke-width="2.5" stroke-linejoin="round" opacity=".45" transform="translate(2.5 1.8)"></path><path d="M-80 58 H-48" fill="none" stroke="#12212C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-46 110 V16 A46 46 0 0 1 46 16 V110 Z" fill="#ECDCD6" stroke="#12212C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><path d="M-46 110 V16 A46 46 0 0 1 46 16 V110 Z" fill="none" stroke="#12212C" stroke-width="2.5" stroke-linejoin="round" opacity=".45" transform="translate(2.5 1.8)"></path><clipPath id="cp-cover"><path d="M-46 110 V16 A46 46 0 0 1 46 16 V110 Z"></path></clipPath><g clip-path="url(#cp-cover)" stroke="#12212C" stroke-width="2" opacity=".35"><line x1="-140" y1="140" x2="-40" y2="40"></line><line x1="-126" y1="140" x2="-26" y2="40"></line><line x1="-112" y1="140" x2="-12" y2="40"></line><line x1="-98" y1="140" x2="2" y2="40"></line><line x1="-84" y1="140" x2="16" y2="40"></line><line x1="-70" y1="140" x2="30" y2="40"></line><line x1="-56" y1="140" x2="44" y2="40"></line><line x1="-42" y1="140" x2="58" y2="40"></line><line x1="-28" y1="140" x2="72" y2="40"></line><line x1="-14" y1="140" x2="86" y2="40"></line><line x1="0" y1="140" x2="100" y2="40"></line><line x1="14" y1="140" x2="114" y2="40"></line><line x1="28" y1="140" x2="128" y2="40"></line><line x1="42" y1="140" x2="142" y2="40"></line></g><circle cx="-15" cy="14" r="16" fill="#FFFAF7" stroke="#12212C" stroke-width="4.5"></circle><circle cx="-7.8" cy="6.8" r="6.08" fill="#12212C"></circle><circle cx="23" cy="14" r="16" fill="#FFFAF7" stroke="#12212C" stroke-width="4.5"></circle><circle cx="30.2" cy="6.8" r="6.08" fill="#12212C"></circle><path d="M-7 44 Q4 60 15 44" fill="none" stroke="#12212C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M70 -30 l10 -16 M92 -6 l18 -6 M84 26 l16 8" fill="none" stroke="#12212C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  </div>
+  <div class="short">
+    <div class="kicker">In short</div>
+    <p><b>The degree:</b> every course completed and every assignment in on time. In exam weeks, coursework comes first.</p>
+    <p><b>Beyond the degree:</b> four skills I need, learned through real design school work.</p>
+    <p><b>How you'll know:</b> a monthly check-in with my professors, a learning log kept as I go, and a learning report every two months.</p>
+  </div>
+  <div class="flow1">
+    <div class="pair">
+      <div class="box"><b>The degree</b><span>5 courses, every assignment on time</span></div>
+      <div class="box"><b>Design school work</b><span>4 skills from real work</span></div>
+    </div>
+    <svg class="join-h" width="90" height="152" viewBox="0 0 90 152" aria-hidden="true"><path d="M0 35 C45 35 40 76 82 76 M0 117 C45 117 40 76 82 76" fill="none" stroke="#BB7125" stroke-width="2.5" stroke-linecap="round"/><path d="M74 70 L84 76 L74 82" fill="none" stroke="#BB7125" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="join-v" viewBox="0 0 358 56" aria-hidden="true"><path d="M89 2 C89 30 179 22 179 50 M269 2 C269 30 179 22 179 50" fill="none" stroke="#BB7125" stroke-width="2.5" stroke-linecap="round"/><path d="M173 43 L179 53 L185 43" fill="none" stroke="#BB7125" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="box log"><b>One learning log</b><span>What I did, what I learned, the proof</span></div>
+    <svg class="arrow-h" width="70" height="20" viewBox="0 0 70 20" aria-hidden="true"><path d="M4 10 H64 M56 4 L65 10 L56 16" fill="none" stroke="#BB7125" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="arrow-v" width="20" height="40" viewBox="0 0 20 40" aria-hidden="true"><path d="M10 3 V35 M4 27 L10 36 L16 27" fill="none" stroke="#BB7125" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="box report"><b>A learning report</b><span>Every two months, for you to read</span></div>
+  </div>
+</section>
+
+<!-- ============ 2 LEARNING ============ -->
+<section class="slide s2" data-n="2" aria-label="Slide 2 of 8">
+  <div class="kicker num">2 of 8</div>
+  <h2>What am I learning in Semester 2?</h2>
+  <p class="modes"><b>Deductive:</b> concept first, then practice. <b>Inductive:</b> a real situation first, then the concept. <b>Production:</b> make something real, then get feedback. <b>Reflective:</b> do, then look back.</p>
+  <div class="cols">
+    <div class="courses">
+      <div class="crow chead"><div class="l">The course, and how I learn it</div><div class="r">The design school work it uses</div></div>
+
+      <div class="crow course">
+        <div>
+          <div class="cname"><b>Quantitative Analysis</b><span class="tag">Deductive</span></div>
+          <div class="steps"><span class="step">Learn the concept</span><svg class="sa" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5 H15 M11 1 L16 5 L11 9" fill="none" stroke="#BB7125" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="step">Weekly practice problems</span><svg class="sa" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5 H15 M11 1 L16 5 L11 9" fill="none" stroke="#BB7125" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="step">Revise weak topics with the professor</span></div>
+          <div class="check"><svg class="cb" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="#FFFAF7" stroke="#12354E" stroke-width="1.5"/></svg>Learning outcomes confirmed with the professor</div>
+        </div>
+        <div class="ds">Forecasting how many schools sign up</div>
+      </div>
+
+      <div class="crow course">
+        <div>
+          <div class="cname"><b>Consumer Behaviour &amp; Analytics</b><span class="tag">Inductive</span></div>
+          <div class="steps"><span class="step">A real buying decision first</span><svg class="sa" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5 H15 M11 1 L16 5 L11 9" fill="none" stroke="#BB7125" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="step">Work out the pattern</span><svg class="sa" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5 H15 M11 1 L16 5 L11 9" fill="none" stroke="#BB7125" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="step">The theory, checked with the professor</span></div>
+          <div class="check"><svg class="cb" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="#FFFAF7" stroke="#12354E" stroke-width="1.5"/></svg>Learning outcomes confirmed with the professor</div>
+        </div>
+        <div class="ds">Who decides, who pays and who uses it</div>
+      </div>
+
+      <div class="crow course">
+        <div>
+          <div class="cname"><b>Business Communication</b><span class="tag">Production</span></div>
+          <div class="steps two"><span class="step">Write something real</span><svg class="sa" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5 H15 M11 1 L16 5 L11 9" fill="none" stroke="#BB7125" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="step">The professor reviews it</span></div>
+          <div class="check"><svg class="cb" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="#FFFAF7" stroke="#12354E" stroke-width="1.5"/></svg>Learning outcomes confirmed with the professor</div>
+        </div>
+        <div class="ds">Proposals to schools and design schools</div>
+      </div>
+
+      <div class="crow course">
+        <div>
+          <div class="cname"><b>Mind Management &amp; Human Values</b><span class="tag">Reflective</span></div>
+          <div class="steps two"><span class="step">A weekly reflection</span><svg class="sa" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5 H15 M11 1 L16 5 L11 9" fill="none" stroke="#BB7125" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="step">Discussed at the check-in</span></div>
+          <div class="check"><svg class="cb" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="#FFFAF7" stroke="#12354E" stroke-width="1.5"/></svg>Learning outcomes confirmed with the professor</div>
+        </div>
+        <div class="ds">Leading when there's too much to do</div>
+      </div>
+
+      <div class="crow course">
+        <div>
+          <div class="cname"><b>Transdisciplinary Project</b><span class="tag">Production</span></div>
+          <div class="steps one"><span class="step">To be decided</span></div>
+          <div class="check"><svg class="cb" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="#FFFAF7" stroke="#12354E" stroke-width="1.5"/></svg>Learning outcomes confirmed with the professor</div>
+        </div>
+        <div class="ds">To be decided</div>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="shead">Beyond the degree: four skills</div>
+      <div class="skill"><b>Assessment and instructional design</b><div class="end">By the end, I can write a fair test for three age groups and know when a question isn't working</div><div class="thru">Learned through: building the design school test for Classes 3 to 5, 6 to 8 and 9 to 12</div></div>
+      <div class="skill"><b>Organic growth and go-to-market</b><div class="end">By the end, I can get schools to say yes through content and trust</div><div class="thru">Learned through: outreach to schools and design schools across the country</div></div>
+      <div class="skill"><b>Team leadership and project management</b><div class="end">By the end, I can give clear direction, keep people working together and resolve conflict</div><div class="thru">Learned through: running the team that delivers the work</div></div>
+      <div class="skill"><b>Systems thinking and rapid prototyping</b><div class="end">By the end, I can turn a large problem into steps and build a rough version fast to test it</div><div class="thru">Learned through: the online test and the tools behind it</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ONE MONTH ============ -->
+<section class="slide s3" data-n="3" aria-label="Slide 3 of 8">
+  <div class="kicker num">3 of 8</div>
+  <h2>What does one month of a course look like?</h2>
+  <p class="lede">Consumer Behaviour, learned inductively, as an example.</p>
+  <div class="month">
+    <svg class="rail" viewBox="0 0 1136 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 H1128" stroke="#12354E" stroke-width="2" fill="none"/><path d="M1120 4 L1130 10 L1120 16" stroke="#BB7125" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+    <div class="wk">
+      <div class="scene" aria-hidden="true"><svg viewBox="0 0 170 106">
+        <path d="M20 100 V52 L62 26 L104 52 V100 Z" fill="#F4E7E3" stroke="#12212C" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M52 100 V76 H72 V100" fill="none" stroke="#12212C" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="34" y="58" width="14" height="12" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/><rect x="76" y="58" width="14" height="12" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/>
+        <path d="M112 14 H160 Q166 14 166 20 V44 Q166 50 160 50 H130 L120 60 L122 50 H112 Q106 50 106 44 V20 Q106 14 112 14 Z" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="124" cy="32" r="3.5" fill="#12212C"/><circle cx="136" cy="32" r="3.5" fill="#12212C"/><circle cx="148" cy="32" r="3.5" fill="#12212C"/>
+      </svg></div>
+      <div class="stopdot desk"><svg width="20" height="36" viewBox="0 0 20 36" aria-hidden="true" style="margin:0 auto"><circle cx="10" cy="26" r="8" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg></div>
+      <svg class="pdot phone" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg>
+      <p><b>Week 1, the real situation:</b> I contact schools about the design school work. Teachers are interested, but they say the principal decides, and someone else approves the fee.</p>
+    </div>
+
+    <div class="wk">
+      <div class="scene" aria-hidden="true"><svg viewBox="0 0 170 106">
+        <g fill="#F4E7E3" stroke="#12212C" stroke-width="3" stroke-linejoin="round">
+          <circle cx="32" cy="46" r="12"/><path d="M12 98 V82 Q12 64 32 64 Q52 64 52 82 V98 Z"/>
+          <circle cx="85" cy="40" r="12"/><path d="M65 98 V76 Q65 58 85 58 Q105 58 105 76 V98 Z"/>
+          <circle cx="138" cy="46" r="12"/><path d="M118 98 V82 Q118 64 138 64 Q158 64 158 82 V98 Z"/>
+        </g>
+        <path d="M58 20 V100 M112 20 V100" stroke="#12354E" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+      </svg></div>
+      <div class="stopdot desk"><svg width="20" height="36" viewBox="0 0 20 36" aria-hidden="true" style="margin:0 auto"><circle cx="10" cy="26" r="8" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg></div>
+      <svg class="pdot phone" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg>
+      <p><b>Week 2, I work out the pattern:</b> the person who uses it, the person who decides and the person who pays are different people.</p>
+    </div>
+
+    <div class="wk">
+      <div class="scene" aria-hidden="true"><svg viewBox="0 0 170 106">
+        <path d="M85 30 Q60 18 22 22 V96 Q60 92 85 104 Q110 92 148 96 V22 Q110 18 85 30 Z" fill="#FFFAF7" stroke="#12212C" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M85 30 V104" stroke="#12212C" stroke-width="2.5"/>
+        <path d="M34 42 H72 M34 56 H70 M34 70 H72 M34 84 H66 M98 44 H136 M98 72 H134 M98 86 H130" stroke="#4F5D68" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M96 52 H138" stroke="#12212C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M92 58 C86 50 96 42 118 42 C140 42 150 48 146 56 C142 64 120 66 104 64 C96 63 90 60 92 54" fill="none" stroke="#BB7125" stroke-width="3" stroke-linecap="round"/>
+      </svg></div>
+      <div class="stopdot desk"><svg width="20" height="36" viewBox="0 0 20 36" aria-hidden="true" style="margin:0 auto"><circle cx="10" cy="26" r="8" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg></div>
+      <svg class="pdot phone" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg>
+      <p><b>Week 3, I check it with the professor:</b> I bring my notes. The professor names the concept, buying roles, and shows me what I missed.</p>
+    </div>
+
+    <div class="wk">
+      <div class="scene" aria-hidden="true"><svg viewBox="0 0 170 106">
+        <g fill="#FFFAF7" stroke="#12212C" stroke-width="3" stroke-linejoin="round">
+          <rect x="8" y="18" width="62" height="42" rx="3"/><path d="M8 20 L39 44 L70 20" fill="none"/>
+          <rect x="82" y="30" width="62" height="42" rx="3"/><path d="M82 32 L113 56 L144 32" fill="none"/>
+        </g>
+        <path d="M30 100 V84 H48 V100 M104 100 V74 H122 V100" fill="#F4E7E3" stroke="#12212C" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 101 H156" stroke="#12212C" stroke-width="2.5" stroke-linecap="round"/>
+      </svg></div>
+      <div class="stopdot desk"><svg width="20" height="36" viewBox="0 0 20 36" aria-hidden="true" style="margin:0 auto"><circle cx="10" cy="26" r="8" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg></div>
+      <svg class="pdot phone" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg>
+      <p><b>Week 4, I apply it:</b> I rewrite the outreach email as two versions, one for teachers and one for principals, and track which gets replies.</p>
+    </div>
+  </div>
+  <div class="mfoot">
+    <div class="evidence">Call notes, both emails, and the reply rates.</div>
+    <p class="gnote">An example of how the month will run. It hasn't happened yet.</p>
+  </div>
+</section>
+
+<!-- ============ 4 BUBBLES ============ -->
+<section class="slide s4" data-n="4" aria-label="Slide 4 of 8">
+  <div class="kicker num">4 of 8</div>
+  <h2>How does this help my bigger goals?</h2>
+  <p class="big"><span class="hl">My courses cover management and marketing.</span> Sales and technology I learn through my design school work.</p>
+  <p class="sub">These are the 15 skills I'm learning, in three groups. <b>Big bubble:</b> a course teaches it too. <b>Small bubble:</b> I learn it only through my design school work.</p>
+  <div class="groups">
+    <div class="grp g-m">
+      <div class="gl">Management</div>
+      <div class="bubbles">
+        <div class="brow"><div class="bub L">Dashboards and scorecards</div><div class="bub L">Decentralized leadership</div></div>
+        <div class="brow"><div class="bub S">Project management</div><div class="bub S">Community design</div><div class="bub S">Engagement and SOPs</div></div>
+      </div>
+      <div class="gf">Feeds my goals: <b>lead and manage</b>, <b>run operations</b></div>
+    </div>
+    <div class="grp g-s">
+      <div class="prio">Top priority since Semester 1</div>
+      <div class="gl">Marketing and sales</div>
+      <div class="bubbles">
+        <div class="brow"><div class="bub L">Go-to-market</div><div class="bub L">Thought leadership</div></div>
+        <div class="brow"><div class="bub S">Lead generation</div><div class="bub S">Sales conversations</div><div class="bub S">Content system</div></div>
+      </div>
+      <div class="gf">Feeds my goals: <b>market and sell</b>, <b>build and pitch</b></div>
+    </div>
+    <div class="grp g-t">
+      <div class="gl">Technology</div>
+      <div class="bubbles">
+        <div class="brow"><div class="bub S">Problem decomposition</div><div class="bub S">Rapid prototyping</div></div>
+        <div class="brow"><div class="bub S">Automation</div><div class="bub S">Production software</div><div class="bub S">Distributed systems</div></div>
+      </div>
+      <div class="gf">Feeds everything I build. No course teaches it this semester.</div>
+    </div>
+  </div>
+  <p class="under">Two more goals come straight from the courses: reading a business (Quantitative Analysis) and thinking strategically (Consumer Behaviour). Legal basics waits for a later semester.</p>
+</section>
+
+<!-- ============ 5 ROUTINE ============ -->
+<section class="slide s5" data-n="5" aria-label="Slide 5 of 8">
+  <div class="kicker num">5 of 8</div>
+  <h2>What does my routine look like?</h2>
+  <p class="lede">Small things every week, a check-in with my professors every month, and a learning report every two months.</p>
+  <div class="rt">
+    <div class="dialwrap">
+      <svg viewBox="-24 -24 524 448" role="img" aria-label="A dial of eight weeks: a dot each week, check-ins in weeks 2 to 3 and 6 to 7, faculty review week at week 4, a learning report at week 8, and a fast lane that leaves the dial for gaps that can't wait">
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#A99A93" stroke-width="2.5"/>
+        <path d="M350 200 A150 150 0 0 1 306.1 306.1" fill="none" stroke="#E2D3CD" stroke-width="18" stroke-linecap="round"/>
+        <path d="M50 200 A150 150 0 0 1 93.9 93.9" fill="none" stroke="#E2D3CD" stroke-width="18" stroke-linecap="round"/>
+        <path d="M338.6 142.6 C 410 126, 452 176, 452 250 C 452 300, 462 330, 486 346" fill="none" stroke="#BB7125" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M472 348 L488 347 L482 333" fill="none" stroke="#BB7125" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="338.6" cy="142.6" r="5" fill="#BB7125"/>
+        <circle cx="306.1" cy="93.9" r="6" fill="#12212C"/>
+        <circle cx="350" cy="200" r="6" fill="#12212C"/>
+        <circle cx="306.1" cy="306.1" r="6" fill="#12212C"/>
+        <circle cx="200" cy="350" r="12" fill="#FCF2EE" stroke="#12212C" stroke-width="2.5"/>
+        <circle cx="200" cy="350" r="5" fill="#12212C"/>
+        <circle cx="93.9" cy="306.1" r="6" fill="#12212C"/>
+        <circle cx="50" cy="200" r="6" fill="#12212C"/>
+        <circle cx="93.9" cy="93.9" r="6" fill="#12212C"/>
+        <circle cx="200" cy="50" r="16" fill="#BB7125" stroke="#12212C" stroke-width="2.5"/>
+      </svg>
+      <!-- labels in HTML, positioned over the dial -->
+      <div class="wlabels" aria-hidden="true">
+        <span style="left:68.1%;top:19.0%">W1</span><span style="left:78.2%;top:50%">W2</span><span style="left:68.1%;top:81.0%">W3</span><span style="left:42.7%;top:91.7%">W4</span><span style="left:17.4%;top:81.0%">W5</span><span style="left:7.3%;top:50%">W6</span><span style="left:17.4%;top:19.0%">W7</span><span style="left:42.7%;top:7.4%">W8</span>
+      </div>
+      <div class="dcentre"><div class="t">Two months</div><div class="s">one dot a week</div></div>
+      <div class="fastlabel hand">fast lane</div>
+    </div>
+    <div class="legend">
+      <div class="li"><span class="mk"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#12212C"/></svg></span><div><b>Every week</b><p>I log what I learned, with proof. I write a short note for Mind Management and practise Quantitative Analysis on alternate days.</p></div></div>
+      <div class="li"><span class="mk"><svg width="28" height="12" viewBox="0 0 28 12" aria-hidden="true"><rect width="28" height="12" rx="6" fill="#E2D3CD"/></svg></span><div><b>Week 2 or 3 of every month</b><p>A check-in with my professors. I bring the log and one example from each course.</p></div></div>
+      <div class="li"><span class="mk"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#12212C" stroke-width="2.5"/><circle cx="11" cy="11" r="3.5" fill="#12212C"/></svg></span><div><b>Week 4 of every month</b><p>Faculty review week.</p></div></div>
+      <div class="li"><span class="mk"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#BB7125" stroke="#12212C" stroke-width="2.5"/></svg></span><div><b>Every two months</b><p>The log becomes a learning report: what I learned, the proof, the gaps I found, and the plan for the next two months.</p></div></div>
+      <div class="li fast"><span class="mk"><svg width="30" height="16" viewBox="0 0 30 16" aria-hidden="true"><path d="M2 8 H26 M19 2 L27 8 L19 14" fill="none" stroke="#BB7125" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Fast lane</b><p>A gap that can't wait for the check-in goes to its professor within a week, by email or a short meeting.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 GAP LOOP ============ -->
+<section class="slide s6" data-n="6" aria-label="Slide 6 of 8">
+  <div class="kicker num">6 of 8</div>
+  <h2>What happens when I hit a gap?</h2>
+  <p class="lede">When the work shows me something I don't know, I take it to the professor who teaches it, fix it, and show them the fix.</p>
+  <div class="loop">
+    <svg class="ring-d" viewBox="0 0 1136 320" aria-hidden="true">
+      <rect x="4" y="140" width="1128" height="176" rx="48" fill="none" stroke="#C9B5AC" stroke-width="3.5"/>
+      <path d="M1124 222 L1132 234 L1140 222" fill="none" stroke="#BB7125" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)"/>
+      <path d="M580 308 L568 316 L580 324" fill="none" stroke="#BB7125" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-4 234 L4 222 L12 234" fill="none" stroke="#BB7125" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="104" cy="140" r="9" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/>
+      <circle cx="336" cy="140" r="9" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/>
+      <circle cx="568" cy="140" r="11" fill="#BB7125" stroke="#12212C" stroke-width="2.5"/>
+      <circle cx="800" cy="140" r="9" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/>
+      <circle cx="1032" cy="140" r="9" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/>
+    </svg>
+    <svg class="ph-arrow" style="right:-7px;top:50%;width:18px;height:14px" viewBox="0 0 18 14" aria-hidden="true"><path d="M2 12 L9 3 L16 12" fill="none" stroke="#BB7125" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="ph-arrow" style="left:7px;top:15%;width:18px;height:14px" viewBox="0 0 18 14" aria-hidden="true"><path d="M2 2 L9 11 L16 2" fill="none" stroke="#BB7125" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+    <div class="stop s1o"><svg class="pdot" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg><b>1. The task</b><p>Set the design test for the youngest group, Classes 3 to 5.</p></div>
+    <div class="stop s2o"><svg class="pdot" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg><b>2. The gap</b><p>I can't tell whether a question is too hard or just badly worded.</p></div>
+    <div class="stop s3o"><svg class="pdot" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="#BB7125" stroke="#12212C" stroke-width="2.5"/></svg><b>3. A professor helps</b><p>The Quantitative Analysis professor shows me how to read the spread of scores from a trial run.</p></div>
+    <div class="stop s4o"><svg class="pdot" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg><b>4. The fix</b><p>I run the test with a small group, then drop or reword the questions that aren't working.</p></div>
+    <div class="stop s5o"><svg class="pdot" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#FFFAF7" stroke="#12212C" stroke-width="2.5"/></svg><b>5. Show it back</b><p>I bring the before and after to the next check-in. Then the next task starts.</p></div>
+
+    <p class="lnote">An example of how a gap will be handled. It hasn't happened yet.</p>
+    <div class="lstu"><svg viewBox="-150 -175 300 310" class="char c-stuck" role="img" aria-label="The student, stuck on the gap"><ellipse cx="0" cy="118" rx="70" ry="10" fill="#12212C" opacity="0.12"/><path d="M0 -30 Q-2 -56 -22 -58" fill="none" stroke="#12212C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M-80 34 Q-80 16 -62 16 H-30 V96 H-62 Q-80 96 -80 78 Z" fill="#BB7125" stroke="#12212C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-80 34 Q-80 16 -62 16 H-30 V96 H-62 Q-80 96 -80 78 Z" fill="none" stroke="#12212C" stroke-width="2.5" stroke-linejoin="round" opacity=".45" transform="translate(2.5 1.8)"/><path d="M-80 58 H-48" fill="none" stroke="#12212C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M-46 110 V16 A46 46 0 0 1 46 16 V110 Z" fill="#ECDCD6" stroke="#12212C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-46 110 V16 A46 46 0 0 1 46 16 V110 Z" fill="none" stroke="#12212C" stroke-width="2.5" stroke-linejoin="round" opacity=".45" transform="translate(2.5 1.8)"/><clipPath id="cp-stuck"><path d="M-46 110 V16 A46 46 0 0 1 46 16 V110 Z"/></clipPath><g clip-path="url(#cp-stuck)" stroke="#12212C" stroke-width="2" opacity=".35"><line x1="-140" y1="140" x2="-40" y2="40"/><line x1="-126" y1="140" x2="-26" y2="40"/><line x1="-112" y1="140" x2="-12" y2="40"/><line x1="-98" y1="140" x2="2" y2="40"/><line x1="-84" y1="140" x2="16" y2="40"/><line x1="-70" y1="140" x2="30" y2="40"/><line x1="-56" y1="140" x2="44" y2="40"/><line x1="-42" y1="140" x2="58" y2="40"/><line x1="-28" y1="140" x2="72" y2="40"/><line x1="-14" y1="140" x2="86" y2="40"/><line x1="0" y1="140" x2="100" y2="40"/><line x1="14" y1="140" x2="114" y2="40"/><line x1="28" y1="140" x2="128" y2="40"/><line x1="42" y1="140" x2="142" y2="40"/></g><circle cx="-15" cy="14" r="16" fill="#FFFAF7" stroke="#12212C" stroke-width="4.5"/><circle cx="-15" cy="21.2" r="6.08" fill="#12212C"/><path d="M-31 12 A16 16 0 0 1 1 12Z" fill="#12212C" opacity=".9"/><circle cx="23" cy="14" r="16" fill="#FFFAF7" stroke="#12212C" stroke-width="4.5"/><circle cx="23" cy="21.2" r="6.08" fill="#12212C"/><path d="M7 12 A16 16 0 0 1 39 12Z" fill="#12212C" opacity=".9"/><path d="M-7 48 q5.5 -9 11 0 t11 0" fill="none" stroke="#12212C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+    <div class="lmen"><div class="note hand">this is where you come in</div><svg viewBox="-150 -175 300 310" class="char c-mentor" role="img" aria-label="A mentor looking at the gap and pointing the way forward"><ellipse cx="0" cy="118" rx="90" ry="10" fill="#12212C" opacity="0.12"/><path d="M64 40 Q100 26 112 -20" fill="none" stroke="#12212C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="-20" r="6" fill="#12212C"/><path d="M0 -124 Q14 -124 22 -104 L86 94 Q90 110 74 110 H-74 Q-90 110 -86 94 L-22 -104 Q-14 -124 0 -124 Z" fill="#FFFAF7" stroke="#12212C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -124 Q14 -124 22 -104 L86 94 Q90 110 74 110 H-74 Q-90 110 -86 94 L-22 -104 Q-14 -124 0 -124 Z" fill="none" stroke="#12212C" stroke-width="2.5" stroke-linejoin="round" opacity=".45" transform="translate(2.5 1.8)"/><path d="M0 -124 Q14 -124 22 -104 L32 -72 H-32 L-22 -104 Q-14 -124 0 -124 Z" fill="#12212C" stroke="#12212C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><clipPath id="cp-mentor"><path d="M-62 20 L-42 44 L-22 22 L0 48 L22 22 L42 44 L62 20 L90 110 H-90 Z"/></clipPath><g clip-path="url(#cp-mentor)" stroke="#12212C" stroke-width="2" opacity=".35"><line x1="-140" y1="140" x2="-40" y2="40"/><line x1="-126" y1="140" x2="-26" y2="40"/><line x1="-112" y1="140" x2="-12" y2="40"/><line x1="-98" y1="140" x2="2" y2="40"/><line x1="-84" y1="140" x2="16" y2="40"/><line x1="-70" y1="140" x2="30" y2="40"/><line x1="-56" y1="140" x2="44" y2="40"/><line x1="-42" y1="140" x2="58" y2="40"/><line x1="-28" y1="140" x2="72" y2="40"/><line x1="-14" y1="140" x2="86" y2="40"/><line x1="0" y1="140" x2="100" y2="40"/><line x1="14" y1="140" x2="114" y2="40"/><line x1="28" y1="140" x2="128" y2="40"/><line x1="42" y1="140" x2="142" y2="40"/></g><path d="M-62 20 L-42 44 L-22 22 L0 48 L22 22 L42 44 L62 20" fill="none" stroke="#12212C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-17" cy="-32" r="14" fill="#FFFAF7" stroke="#12212C" stroke-width="4.5"/><circle cx="-23.3" cy="-34.52" r="5.32" fill="#12212C"/><circle cx="17" cy="-32" r="14" fill="#FFFAF7" stroke="#12212C" stroke-width="4.5"/><circle cx="10.7" cy="-34.52" r="5.32" fill="#12212C"/><path d="M-12 -6 Q0 2 12 -6" fill="none" stroke="#12212C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="lproof"><b>The proof I keep:</b> trial scores, each question before and after, and an entry in my learning log.</div>
+  </div>
+  <div class="worked">
+    <div class="wt">This already worked: Managerial Accounting, Semester 1</div>
+    <div class="wline">
+      <svg class="wrail" viewBox="0 0 1136 16" aria-hidden="true">
+        <path d="M6 8 H934" stroke="#12354E" stroke-width="2" fill="none"/>
+        <g fill="none" stroke="#BB7125" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M116 3 L124 8 L116 13"/><path d="M348 3 L356 8 L348 13"/><path d="M580 3 L588 8 L580 13"/><path d="M812 3 L820 8 L812 13"/></g>
+        <g fill="#12354E"><circle cx="6" cy="8" r="5"/><circle cx="238" cy="8" r="5"/><circle cx="470" cy="8" r="5"/><circle cx="702" cy="8" r="5"/><circle cx="934" cy="8" r="5"/></g>
+      </svg>
+      <div class="wstep"><svg class="pdot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#12354E"/></svg><b>Week 0:</b> Met the teacher, got the outcomes and books</div>
+      <div class="wstep"><svg class="pdot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#12354E"/></svg><b>Week 1:</b> Studied chapters 1 to 3, tied pricing to Udyaan</div>
+      <div class="wstep"><svg class="pdot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#12354E"/></svg><b>Feedback:</b> The teacher flagged gaps in margins and assumptions</div>
+      <div class="wstep"><svg class="pdot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#12354E"/></svg><b>Week 2:</b> Fixed the gaps and presented the revised work</div>
+      <div class="wstep"><svg class="pdot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#12354E"/></svg><b>Then:</b> Went deeper, or moved on</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 PROGRESS ============ -->
+<section class="slide s7" data-n="7" aria-label="Slide 7 of 8">
+  <div class="kicker num">7 of 8</div>
+  <h2>How will you see my progress?</h2>
+  <p class="lede">Every log entry carries proof and a level. Proof means emails, documents, data and people's own words. <span class="hl">Saying I learned something isn't enough.</span></p>
+  <p class="check2">My professors check the degree through assignments, exams and the monthly check-in. My design school work is checked in my performance reviews, with feedback on the work itself. Only evidence counts.</p>
+  <div class="prog">
+    <div class="ladder">
+      <div class="lh">The five levels, with giving direction as the example</div>
+      <div class="rungs">
+        <div class="rung" style="--w:500px;--wp:86%"><b>Excelled and acted</b><div class="two"><span>I changed how things are done because of it</span><span>I changed how the whole team writes briefs</span></div></div>
+        <div class="rung" style="--w:535px;--wp:90%"><b>Excelled</b><div class="two"><span>I used it well, and someone else confirms it</span><span>The work came back right the first time, and a teammate says so</span></div></div>
+        <div class="rung on" style="--w:570px;--wp:94%"><b>Applied</b><div class="two"><span>I used it correctly, with proof</span><span>I gave a written brief with an owner and a deadline</span></div></div>
+        <div class="rung low" style="--w:605px;--wp:97%"><b>Attended</b><div class="two"><span>I was there and did the minimum</span><span>I held the meeting</span></div>
+          <div class="marker"><span>Report 1 marks where each skill starts</span><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 11 H28 M20 3 L30 11 L20 19" fill="none" stroke="#BB7125" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="rung low" style="--w:640px;--wp:100%"><b>Missing</b><div class="two"><span>Not done</span><span>No brief given</span></div></div>
+      </div>
+    </div>
+    <div class="pright">
+      <div class="entry">
+        <div class="lab">Example</div>
+        <div><b>Date:</b> (date)</div>
+        <div><b>What I did:</b> briefed the team on the Classes 3 to 5 test.</div>
+        <div><b>What I learned:</b> a brief needs an owner and a deadline, or the work comes back wrong.</div>
+        <div><b>Proof:</b> the written brief and a teammate's reply.</div>
+        <div style="display:flex;gap:8px;align-items:center"><b>Level:</b><span class="lvl">Applied</span></div>
+      </div>
+      <div class="three">
+        <p><b>Three reports across the semester.</b> The first shows where each skill starts, the second shows the growth, the last shows where it ends.</p>
+        <svg viewBox="-150 -175 300 310" class="char c-look" role="img" aria-label="The student looking up the levels"><ellipse cx="0" cy="118" rx="70" ry="10" fill="#12212C" opacity="0.12"/><path d="M0 -30 Q-2 -56 -22 -58" fill="none" stroke="#12212C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M-80 34 Q-80 16 -62 16 H-30 V96 H-62 Q-80 96 -80 78 Z" fill="#BB7125" stroke="#12212C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-80 34 Q-80 16 -62 16 H-30 V96 H-62 Q-80 96 -80 78 Z" fill="none" stroke="#12212C" stroke-width="2.5" stroke-linejoin="round" opacity=".45" transform="translate(2.5 1.8)"/><path d="M-80 58 H-48" fill="none" stroke="#12212C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M-46 110 V16 A46 46 0 0 1 46 16 V110 Z" fill="#ECDCD6" stroke="#12212C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-46 110 V16 A46 46 0 0 1 46 16 V110 Z" fill="none" stroke="#12212C" stroke-width="2.5" stroke-linejoin="round" opacity=".45" transform="translate(2.5 1.8)"/><clipPath id="cp-look"><path d="M-46 110 V16 A46 46 0 0 1 46 16 V110 Z"/></clipPath><g clip-path="url(#cp-look)" stroke="#12212C" stroke-width="2" opacity=".35"><line x1="-140" y1="140" x2="-40" y2="40"/><line x1="-126" y1="140" x2="-26" y2="40"/><line x1="-112" y1="140" x2="-12" y2="40"/><line x1="-98" y1="140" x2="2" y2="40"/><line x1="-84" y1="140" x2="16" y2="40"/><line x1="-70" y1="140" x2="30" y2="40"/><line x1="-56" y1="140" x2="44" y2="40"/><line x1="-42" y1="140" x2="58" y2="40"/><line x1="-28" y1="140" x2="72" y2="40"/><line x1="-14" y1="140" x2="86" y2="40"/><line x1="0" y1="140" x2="100" y2="40"/><line x1="14" y1="140" x2="114" y2="40"/><line x1="28" y1="140" x2="128" y2="40"/><line x1="42" y1="140" x2="142" y2="40"/></g><circle cx="-15" cy="14" r="16" fill="#FFFAF7" stroke="#12212C" stroke-width="4.5"/><circle cx="-22.2" cy="6.8" r="6.08" fill="#12212C"/><circle cx="23" cy="14" r="16" fill="#FFFAF7" stroke="#12212C" stroke-width="4.5"/><circle cx="15.8" cy="6.8" r="6.08" fill="#12212C"/><path d="M-7 44 Q4 60 15 44" fill="none" stroke="#12212C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 ASK ============ -->
+<section class="slide s8" data-n="8" aria-label="Slide 8 of 8">
+  <div class="kicker num">8 of 8</div>
+  <h2>What would I like from you?</h2>
+  <div class="ask">
+    <div class="slip">
+      <svg class="paper" viewBox="0 0 680 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10 296 L0 14 L18 8 L34 15 L52 6 L70 13 L86 4 L104 12 L122 6 L140 14 L156 5 L176 12 L194 7 L210 15 L230 5 L248 12 L266 6 L284 14 L302 4 L320 11 L338 6 L356 14 L374 5 L392 12 L410 7 L428 15 L446 5 L464 11 L482 6 L500 14 L518 4 L536 12 L554 7 L572 14 L590 5 L608 12 L626 6 L644 14 L662 7 L680 12 L672 296 Z" fill="#ECDCD6" transform="translate(6 6)"/>
+        <path d="M10 296 L0 14 L18 8 L34 15 L52 6 L70 13 L86 4 L104 12 L122 6 L140 14 L156 5 L176 12 L194 7 L210 15 L230 5 L248 12 L266 6 L284 14 L302 4 L320 11 L338 6 L356 14 L374 5 L392 12 L410 7 L428 15 L446 5 L464 11 L482 6 L500 14 L518 4 L536 12 L554 7 L572 14 L590 5 L608 12 L626 6 L644 14 L662 7 L680 12 L672 296 L654 290 L636 297 L618 291 L600 298 L582 290 L564 296 L546 291 L528 298 L510 290 L492 296 L474 291 L456 298 L438 290 L420 297 L402 291 L384 298 L366 290 L348 296 L330 291 L312 298 L294 290 L276 297 L258 291 L240 298 L222 290 L204 296 L186 291 L168 298 L150 290 L132 297 L114 291 L96 298 L78 290 L60 296 L42 291 L24 298 Z" fill="#FFFAF7" stroke="#12212C" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="item"><span class="n">1</span><p><b>A performance review every month.</b></p></div>
+      <div class="item"><span class="n">2</span><p><b>Read my learning report every two months.</b></p></div>
+    </div>
+  </div>
+  <div class="foot">Ayan Banday · BBA Entrepreneurship · Jain University</div>
+</section>
+
+</main>
+
+<div id="prompt">Click to view full screen</div>
+<nav class="chrome" aria-label="Slide controls">
+  <button id="prev" type="button" aria-label="Previous slide"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <span class="count" id="count" aria-live="polite">1 / 8</span>
+  <button id="next" type="button" aria-label="Next slide"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="fs" type="button" aria-label="Toggle full screen"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6 V2 H6 M10 2 H14 V6 M14 10 V14 H10 M6 14 H2 V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length, cur = 0, started = false;
+  var stage = document.getElementById('stage');
+  var prompt = document.getElementById('prompt');
+  var count = document.getElementById('count');
+  var phoneMQ = window.matchMedia('(max-width: 899px) and (orientation: portrait)');
+  function isPhone(){ return phoneMQ.matches; }
+
+  function fit(){
+    if (isPhone()) { stage.style.transform = ''; return; }
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  function show(i){
+    cur = Math.max(0, Math.min(N - 1, i));
+    slides.forEach(function(el, k){ el.classList.toggle('active', k === cur); el.setAttribute('aria-hidden', (!isPhone() && k !== cur) ? 'true' : 'false'); });
+    count.textContent = (cur + 1) + ' / ' + N;
+    try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+  }
+  function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function enterFS(){
+    var d = document.documentElement;
+    try {
+      var r = d.requestFullscreen ? d.requestFullscreen() : (d.webkitRequestFullscreen ? d.webkitRequestFullscreen() : null);
+      if (r && r.catch) r.catch(function(){});
+    } catch (e) {}
+  }
+  function exitFS(){
+    try {
+      var r = document.exitFullscreen ? document.exitFullscreen() : (document.webkitExitFullscreen ? document.webkitExitFullscreen() : null);
+      if (r && r.catch) r.catch(function(){});
+    } catch (e) {}
+  }
+  function start(){ started = true; prompt.classList.add('gone'); }
+
+  document.addEventListener('click', function(e){
+    if (isPhone()) return;
+    if (e.target.closest('.chrome')) return;
+    if (!started) { start(); enterFS(); return; }
+    var r = stage.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width;
+    if (x > 2/3) show(cur + 1); else if (x < 1/3) show(cur - 1);
+  });
+  document.addEventListener('keydown', function(e){
+    if (isPhone() || e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); start(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); start(); show(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'End') { e.preventDefault(); show(N - 1); }
+    else if (k === 'f' || k === 'F') { start(); fsEl() ? exitFS() : enterFS(); }
+  });
+  document.getElementById('prev').addEventListener('click', function(){ start(); show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function(){ start(); show(cur + 1); });
+  document.getElementById('fs').addEventListener('click', function(){ start(); fsEl() ? exitFS() : enterFS(); });
+
+  window.addEventListener('resize', fit);
+  if (phoneMQ.addEventListener) phoneMQ.addEventListener('change', function(){ fit(); show(cur); });
+  var h = parseInt((location.hash || '').slice(1), 10);
+  show(h >= 1 && h <= N ? h - 1 : 0);
+  fit();
+})();
+</script>
+</body>
+</html>

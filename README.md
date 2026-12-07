@@ -2,6 +2,7 @@
 
 Public pages, served by GitHub Pages at https://ayan-banday.github.io/sites/
 
+- `semester-2-learning-plan/`: Semester 2 learning plan, Ash's 8-slide plan for Shraddha Ma'am and Sujay sir: the courses and how each is learned, the 15 skills, the routine, the gap loop, progress levels and the two asks. Laptop: click for full screen, arrow keys; phone: one portrait column.
 - `chatform-power-of-storytelling/`: chatform, The Power of Storytelling, a horizontal-scroll pitch for the English CA-4 storytelling assessment (Ring Eyes characters, arrow keys to present).
 - `flairee-wear-your-confidence/`: FLAIREE – Wear Your Confidence, a phone-first menswear prototype for sizes 2XL to 6XL: shop, try on, size guide, fabrics, occasion planner, colour matcher, cart and checkout.
 - `internship-updates-ayan/`: Internship Updates (ayan), Ash's internship pitch to Shradha Ma'am: on a phone a short summary that sends her to her iPad; on an iPad a tap-to-open page with six animated screens and the ask to meet this week.
