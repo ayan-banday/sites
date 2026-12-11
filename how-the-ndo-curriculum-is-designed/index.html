@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the NDO Curriculum Is Designed</title>
+<meta name="claude:search" content="A scrolling brief that explains how a school design olympiad's curriculum is built, for an academic reviewer. It walks through backward design, outcomes with action verbs on a Bloom ladder, a curriculum map coded introduced, reinforced, mastered and tested, inductive and deductive teaching steps, assessment types and mark weights. Hand-drawn diagrams on warm paper, ending in three decisions with a pick circled.">
+
+<meta name="description" content="A brief for academic review: how the National Design Olympiad curriculum runs from the person it wants to grow, to outcomes, to units, to the marks that check them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=Caveat:wght@500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Page concept: a brief for an academic reviewer and Ash's boss before a curriculum review.
+   Drawings: a road walked backwards, a Bloom ladder, a stair of four levels, a switchboard, an I/R/M/A grid,
+   a zigzag snake, a sorting grid, proportional tiles, a filled-in unit sheet, a now/next/later horizon, decision slips. */
+/* PALETTE START */
+/* palette seed 1214, wada No. 159, brand hue 78.3, accent hue 198.6 (scripts/palette.py) */
+:root { --bg: #fbf5ed; --surface: #fffdfc; --ink: #231f18; --muted: #6c6355; --line: #d8d3cb; --soft: #eee7dd; --brand: #745418; --brand-ink: #ffffff; --accent: #009397; --accent-soft: #d7f3f4; --alert: #8d3e29; --ok: #3c754d; --marker: #f8d59f; --tint-1: #f3e1c7; --tint-2: #cceeef; --tint-3: #e2e0f6; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #15130f; --surface: #1f1a13; --ink: #eeeae5; --muted: #bfb6a9; --line: #453f36; --soft: #2a2318; --brand: #dbb373; --brand-ink: #15130f; --accent: #58dce0; --accent-soft: #063637; --alert: #e3947f; --ok: #8bb695; --marker: #5e4415; --tint-1: #382a13; --tint-2: #143233; --tint-3: #323042; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #15130f; --surface: #1f1a13; --ink: #eeeae5; --muted: #bfb6a9; --line: #453f36; --soft: #2a2318; --brand: #dbb373; --brand-ink: #15130f; --accent: #58dce0; --accent-soft: #063637; --alert: #e3947f; --ok: #8bb695; --marker: #5e4415; --tint-1: #382a13; --tint-2: #143233; --tint-3: #323042; color-scheme: dark; }
+/* PALETTE END */
+:root {
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.58 var(--f-body);
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)); overflow-x: clip; }
+.wrap { max-width: 1080px; margin-inline: auto; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5.4vw, 3.9rem); max-width: 22ch; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.35rem); max-width: 30ch; }
+h3 { font-size: 1.3rem; }
+p { margin: 0; max-width: 66ch; text-wrap: pretty; }
+b, strong { font-weight: 700; }
+a { color: var(--brand); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+mark { background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 100% 46%; color: inherit; padding: 0 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hand { font-family: var(--f-hand); font-size: 1.3rem; line-height: 1.2; }
+.eyebrow { font: 500 0.74rem/1.3 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.answer { font-size: 1.16rem; line-height: 1.5; max-width: 64ch; }
+.means { color: var(--muted); font-size: 0.95rem; max-width: 72ch; }
+.open { font-size: 0.95rem; max-width: 72ch; }
+.open::before { content: "Still open"; font: 500 0.7rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--alert);
+  border: 1px solid var(--alert); border-radius: 3px; padding: 3px 6px; margin-right: 10px; vertical-align: 2px; }
+svg text { font-family: var(--f-body); fill: var(--ink); }
+.ln { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ln.thin { stroke-width: 0.9; }
+.ln.guide { stroke-width: 1; stroke-dasharray: 3 5; opacity: 0.45; }
+.ln.acc { stroke: var(--accent); stroke-width: 2.4; }
+
+section.band { padding-block: 64px; border-top: 1px solid var(--line); }
+section.band > .wrap { display: grid; gap: 26px; }
+.band.soft { background: var(--soft); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.head { display: grid; gap: 12px; }
+.top { padding-block: clamp(56px, 9vw, 104px) clamp(44px, 6vw, 72px); border-top: 0 !important; }
+.top .wrap { display: grid; gap: 24px; }
+.top .lede { font-size: 1.2rem; max-width: 60ch; }
+.decide { background: var(--accent-soft); border-radius: 4px; padding: 20px 22px; display: grid; gap: 10px; max-width: 760px; }
+.decide ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.short p { font-size: 1.2rem; line-height: 1.55; max-width: 66ch; }
+.short .wrap { gap: 16px !important; }
+.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 34px; align-items: start; }
+.key { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: k; }
+.key li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; counter-increment: k; }
+.key li::before { content: counter(k); width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg);
+  display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; margin-top: 1px; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.twin { display: none; }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.cols2 > div { min-width: 0; border-top: 2px solid var(--ink); padding-top: 12px; display: grid; gap: 8px; align-content: start; }
+.cols2 ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.tag { font: 500 0.66rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 7px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+
+/* 1 route walked backwards */
+.route { display: grid; gap: 18px; }
+.route svg { width: 100%; height: auto; overflow: visible; }
+.route-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.route-steps > div { min-width: 0; display: grid; gap: 6px; align-content: start; }
+.route-steps .n { font: 500 0.72rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); }
+
+/* 2 Bloom ladder */
+.ladder { display: grid; gap: 0; border-left: 3px solid var(--ink); border-right: 3px solid var(--ink); }
+.rung { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px 14px; border-bottom: 3px solid var(--ink); min-height: 58px; }
+.rung:first-child { border-top: 3px solid var(--ink); }
+.rung > span:first-child { font: 600 1.05rem/1.1 var(--f-display); }
+.rung > span:first-child small { display: block; font: 400 0.8rem/1.2 var(--f-body); color: var(--muted); margin-top: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.chip { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 3px; padding: 6px 10px; font-size: 0.95rem; line-height: 1.3; }
+.chip b { color: var(--brand); }
+.chip.ghost { border-style: dashed; color: var(--muted); }
+.rung.empty .chips::before { content: "No programme outcome sits here: remembering is never marked."; color: var(--muted); font-size: 0.9rem; }
+
+/* 3 stair of four levels */
+.stair { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.step { min-width: 0; display: grid; gap: 10px; align-content: end; }
+.step .block { background: var(--tint-1); border: 1.5px solid var(--ink); border-radius: 3px 3px 0 0; display: grid; align-content: start; padding: 10px; font: 600 0.95rem/1.2 var(--f-display); }
+.step .block small { font: 500 0.66rem/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-top: 4px; }
+.step.peak .block { background: var(--accent-soft); }
+.step p { font-size: 0.95rem; }
+.step .who { font: 500 0.72rem/1.2 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* 4 switchboard */
+.board { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 0 22%; }
+.board-cords { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.plugs { display: grid; gap: 6px; position: relative; z-index: 1; }
+.plugs .grp { font: 500 0.66rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); justify-self: end; margin-top: 8px; }
+.plug { font-size: 0.88rem; line-height: 1.15; padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--surface); justify-self: end; text-align: right; position: relative; }
+.plug::after { content: ""; position: absolute; right: -6px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--ink); }
+.sockets { display: grid; gap: 10px; align-content: space-around; position: relative; z-index: 1; }
+.socket { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 6px 0; }
+.socket .hole { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink); background: var(--bg); grid-row: span 2; }
+.socket b { font: 700 1.15rem/1.1 var(--f-display); }
+.socket span { font-size: 0.86rem; color: var(--muted); grid-column: 2; line-height: 1.3; }
+.cord { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; opacity: 0.8; }
+.twin dl { margin: 0; display: grid; gap: 14px; }
+.twin dt { font: 700 1.1rem/1.1 var(--f-display); border-bottom: 1.5px solid var(--ink); padding-bottom: 6px; }
+.twin dd { margin: 6px 0 0; font-size: 0.95rem; }
+
+/* 5 I/R/M/A grid */
+table.irma { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 620px; font-size: 0.9rem; }
+.irma th { font: 500 0.7rem/1.2 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 6px 4px; font-weight: 500; }
+.irma th.u { text-align: right; font: 400 0.92rem/1.2 var(--f-body); text-transform: none; letter-spacing: 0; color: var(--ink); padding-right: 10px; white-space: nowrap; }
+.irma th.part { text-align: left; padding-top: 14px; color: var(--brand); }
+.irma td { text-align: center; padding: 6px 4px; border-radius: 3px; font: 700 0.82rem/1 var(--f-mono); position: relative; }
+.irma td.I { background: var(--tint-2); }
+.irma td.R { background: var(--tint-1); }
+.irma td.M { background: var(--brand); color: var(--brand-ink); }
+.irma td.no { color: var(--muted); font-weight: 500; }
+.irma td.A::after { content: ""; position: absolute; right: 5px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--ink); }
+.irma td.M.A::after { background: var(--brand-ink); }
+.irma td.gap { outline: 2px dashed var(--alert); outline-offset: -2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.9rem; align-items: center; }
+.legend i { display: inline-block; width: 26px; height: 18px; border-radius: 3px; vertical-align: -4px; margin-right: 6px; font: 700 0.75rem/18px var(--f-mono); text-align: center; font-style: normal; }
+
+/* 6 snake */
+.snake { position: relative; display: grid; gap: 18px; }
+.snake-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.stop { position: relative; z-index: 1; width: min(46%, 470px); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 3px; padding: 14px 16px; display: grid; gap: 6px; }
+.stop.ind { justify-self: start; }
+.stop.ded { justify-self: end; }
+.stop .dir { font: 500 0.7rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.stop.ind .dir { color: var(--brand); }
+.stop.ded .dir { color: var(--muted); }
+.stop h3 { font-size: 1.12rem; }
+.stop p { font-size: 0.95rem; }
+.stop .knot { position: absolute; top: 16px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font: 700 0.85rem/1 var(--f-body); }
+.stop.ind .knot { right: -13px; }
+.stop.ded .knot { left: -13px; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; font-family: var(--f-hand); font-size: 1.35rem; }
+.sides span:last-child { text-align: right; color: var(--muted); }
+.sides span:first-child { color: var(--brand); }
+
+/* 7 sorting grid */
+.sort { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr); border: 1.5px solid var(--ink); border-radius: 3px; background: var(--surface); }
+.sort > div { padding: 12px 14px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.sort > div:nth-child(3n) { border-right: 0; }
+.sort > div.h { font: 500 0.72rem/1.3 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+.sort > div.r { font: 600 1rem/1.2 var(--f-display); display: block; }
+.sort > div.r small { display: block; font: 400 0.82rem/1.3 var(--f-body); color: var(--muted); margin-top: 4px; }
+.sort .it { font-size: 0.88rem; line-height: 1.25; padding: 4px 8px; border-radius: 3px; background: var(--tint-1); }
+.sort .it.sum { background: var(--tint-2); }
+.sort .it.opn { background: transparent; border: 1px dashed var(--alert); color: var(--alert); }
+.sort .none { color: var(--muted); font-size: 0.88rem; }
+.sort > div:nth-last-child(-n+3) { border-bottom: 0; }
+
+/* 8 proportional tiles */
+.tiles { display: grid; gap: 14px; }
+.tile-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; }
+.tile-row > span { font: 600 1rem/1.15 var(--f-display); }
+.tile-row > span small { display: block; font: 400 0.8rem/1.2 var(--f-body); color: var(--muted); }
+.bar { display: flex; height: 54px; border: 1.5px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.bar > i { font-style: normal; border-right: 1.5px solid var(--ink); display: grid; place-items: center; text-align: center; font-size: 0.78rem; line-height: 1.05; padding: 2px; min-width: 0; overflow: hidden; }
+.bar > i:last-child { border-right: 0; }
+.bar > i b { font: 700 0.95rem/1 var(--f-mono); display: block; }
+.c1 { background: var(--tint-1); } .c2 { background: var(--surface); } .c3 { background: var(--tint-1); } .c4 { background: var(--surface); }
+.c5 { background: var(--tint-1); } .c6 { background: var(--surface); } .c7 { background: var(--accent-soft); }
+.tile-key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 18px; font-size: 0.9rem; }
+.tile-key span b { font-family: var(--f-mono); color: var(--brand); margin-right: 6px; }
+
+/* 9 the unit sheet */
+.sheet { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; box-shadow: 6px 6px 0 var(--tint-1); }
+.sheet-bar { display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px; border-bottom: 1.5px solid var(--ink); font: 500 0.7rem/1.2 var(--f-mono);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sheet-body { padding: 16px 18px; display: grid; gap: 12px; }
+.sheet-body h3 { font-size: 1.35rem; }
+.field { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; font-size: 0.94rem; border-top: 1px solid var(--line); padding-top: 9px; position: relative; }
+.field > span:first-child { font: 500 0.68rem/1.4 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.field ol { margin: 0; padding-left: 1.2em; display: grid; gap: 3px; }
+.field .d { font: 500 0.64rem/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand); margin-left: 6px; }
+.field .d.dd { color: var(--muted); }
+.num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--bg); font: 700 0.78rem/1 var(--f-body); position: absolute; right: -6px; top: 6px; }
+
+/* 10 horizon */
+.horizon { display: grid; grid-template-columns: 1.25fr 1fr 0.8fr; gap: 0; border-bottom: 2px solid var(--ink); }
+.band-h { padding: 14px 18px 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.band-h + .band-h { border-left: 1px dashed var(--line); }
+.band-h h3 { font-size: 1.5rem; }
+.band-h.now h3 { font-size: 1.9rem; }
+.band-h.later { opacity: 0.85; }
+.band-h ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.band-h li { padding: 8px 10px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--surface); font-size: 0.94rem; }
+.band-h.next li { border-style: dashed; }
+.band-h.later li { border-style: dotted; color: var(--muted); }
+.band-h li .ok { color: var(--ok); font: 500 0.68rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.band-h li .gp { color: var(--alert); font: 500 0.68rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+
+/* still open and decisions */
+.open-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 780px; }
+.open-list li { padding-left: 26px; position: relative; }
+.open-list li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 12px; height: 12px; border: 2px dashed var(--alert); border-radius: 50%; }
+.slips { display: grid; gap: 22px; }
+.slip { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 3px; padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px 34px; }
+.slip h3 { font-size: 1.35rem; }
+.slip .n { font: 500 0.72rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 8px; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.opts li { position: relative; padding-left: 28px; max-width: 100%; }
+.opts li::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 14px; height: 14px; border: 1.5px solid var(--ink); border-radius: 2px; }
+.opts li.pick { font-weight: 700; }
+.opts li.pick::before { background: var(--ink); box-shadow: inset 0 0 0 3px var(--surface); }
+.ringed { position: relative; display: inline-block; }
+.pen-ring { position: absolute; left: -24px; top: -10px; width: calc(100% + 46px); height: calc(100% + 20px); overflow: visible; pointer-events: none; }
+.pen-ring path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.why { display: block; font-family: var(--f-hand); font-weight: 500; font-size: 1.2rem; line-height: 1.25; color: var(--brand); margin-top: 14px; }
+footer { padding-block: 40px 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+footer p { max-width: 90ch; }
+
+@media (max-width: 900px) {
+  .split, .slip, .cols2 { grid-template-columns: minmax(0, 1fr); }
+  .route-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .horizon { grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
+  .band-h + .band-h { border-left: 0; border-top: 1px dashed var(--line); }
+}
+@media (max-width: 700px) {
+  .has-twin { display: none; } .twin { display: block; }
+  .stair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stop { width: 100%; } .stop .knot { display: none; } .snake-line, .sides { display: none; }
+  .rung { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sort { grid-template-columns: minmax(0, 1fr); }
+  .sort > div { border-right: 0; }
+  .sort > div.h { display: none; }
+  .sort > div.c::before { content: attr(data-l); display: block; width: 100%; font: 500 0.68rem/1.3 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .tile-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bar > i { font-size: 0; } .bar > i b { font-size: 0.8rem; }
+  .field { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (max-width: 560px) { section.band { padding-block: 46px; } .route-steps { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<section class="band top" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Brief for academic review · National Design Olympiad · about 12 minutes</p>
+    <h1>How is the National Design Olympiad's curriculum designed, from the student it wants to grow down to each mark?</h1>
+    <p class="lede">By the end you'll know <b>what a student can do after each unit at each level</b>, where every idea is taught and tested, how each unit teaches, and how the marks check the learning. Nothing here needs any earlier NDO document.</p>
+    <div class="decide">
+      <p class="eyebrow">You'll decide in the review</p>
+      <ol>
+        <li>Whether the six steps of a unit balance learning from examples and learning from rules in the right way.</li>
+        <li>Where the map shows a gap between what is taught and what is marked, which side changes.</li>
+        <li>Whether the curriculum map below becomes the standing record that every new version must update.</li>
+      </ol>
+      <p><a href="#decide">Jump to the decisions</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft short" id="short">
+  <div class="wrap">
+    <h2 data-label>The short answer</h2>
+    <p>The National Design Olympiad, NDO for short, is a design olympiad for school students in four levels, from class 3 to class 12. Its curriculum is built <b>backwards from one type of person</b>: someone who finds the real problem, makes something that works for the people who have it, and can stand behind it honestly.</p>
+    <p>That person is broken into <b>seven abilities you can watch a student show</b>. Each ability is taught by named units in one book per level and measured by one part of the marking scheme, and a map records where every unit is introduced, practised, mastered and tested.</p>
+    <p>Each unit moves between <b>learning from examples and learning from a stated idea</b>, three times over. For the review, <mark>you're asked to check that balance and the gaps the map shows</mark>.</p>
+  </div>
+</section>
+
+<section class="band" id="q1">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">1 of 10</p>
+      <h2>Who is the NDO curriculum built to grow, and how does that person decide the rest of the design?</h2>
+      <p class="answer"><b>The curriculum starts from the person NDO wants to find and works backwards:</b> first what that person can do, then how we'd see it on a paper, and only then what to teach.</p>
+      <p class="means">The road runs right to left, the way it was designed. Each stop leaves behind a document the next stop is built from.</p>
+    </div>
+    <div class="route" data-pattern="route-drops">
+      <svg viewBox="0 0 1000 170" role="img" aria-label="A road drawn from right to left with four stops: the person, the abilities, the marks, the units. Under each stop hangs the document it produced.">
+        <path class="ln" d="M960 60 C 830 30, 760 90, 640 62 S 420 30, 330 64 S 130 92, 40 60"/>
+        <path class="ln" d="M60 52 L40 60 L60 70"/>
+        <g><circle cx="900" cy="45" r="13" fill="var(--brand)"/><path class="ln thin" d="M900 58 V100"/><rect x="866" y="100" width="68" height="52" rx="2" fill="var(--surface)" class="ln"/><path class="ln thin" d="M876 116 H924 M876 128 H916 M876 140 H908"/></g>
+        <g><circle cx="640" cy="62" r="13" fill="var(--ink)"/><path class="ln thin" d="M640 75 V100"/><rect x="606" y="100" width="68" height="52" rx="2" fill="var(--surface)" class="ln"/><path class="ln thin" d="M616 112 H664 M616 120 H664 M616 128 H664 M616 136 H664 M616 144 H650"/></g>
+        <g><circle cx="380" cy="52" r="13" fill="var(--ink)"/><path class="ln thin" d="M380 65 V100"/><rect x="346" y="100" width="68" height="52" rx="2" fill="var(--surface)" class="ln"/><path class="ln thin" d="M356 112 H404 M356 112 V146 M372 112 V146 M388 112 V146 M356 129 H404"/></g>
+        <g><circle cx="110" cy="78" r="13" fill="var(--ink)"/><path class="ln thin" d="M110 91 V100"/><rect x="72" y="100" width="76" height="52" rx="2" fill="var(--surface)" class="ln"/><path class="ln thin" d="M110 100 V152 M80 112 H104 M116 112 H140 M80 124 H104 M116 124 H140"/></g>
+      </svg>
+      <div class="route-steps">
+        <div><span class="n">Designed 4th · taught 1st</span><p><b>The units.</b> 24 units in one book per level, each taught in six steps. Younger books have fewer: 16 at class 3 to 5, 23 at class 6 to 8, and every unit exists because a mark needs it.</p></div>
+        <div><span class="n">Designed 3rd</span><p><b>The marks.</b> Seven parts of the marking scheme, one per ability, with what a marker looks for in each.</p></div>
+        <div><span class="n">Designed 2nd</span><p><b>The abilities.</b> Seven things you could watch the person do, written as outcomes with an action verb.</p></div>
+        <div><span class="n">Designed 1st</span><p><b>The person.</b> "Finds the real problem, makes something that works for the people who have it, and can stand behind it honestly."</p></div>
+      </div>
+    </div>
+    <p>This order is <b>backward design</b>, the method of Wiggins and McTighe: decide what students should be able to do, then how you'll know they can, then what they do in class. When outcomes, teaching and marks all point at the same abilities, educators call it <b>constructive alignment</b>.</p>
+    <p>The one test behind every choice is plain: <b>would a real design team trust this student with a real problem?</b> If a mark or a unit doesn't help answer that, it goes.</p>
+  </div>
+</section>
+
+<section class="band" id="q2">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">2 of 10</p>
+      <h2>What will an NDO student be able to do by the end of the course, written as actions you could watch?</h2>
+      <p class="answer"><b>Seven outcomes, each opening with an action verb and each sitting at a named level of thinking.</b> Six of the seven sit at the top three levels, because NDO rewards judgment over recall.</p>
+      <p class="means">Each rung is one level of revised Bloom's taxonomy, from remembering at the bottom to creating at the top. Each card is one programme outcome placed on its rung; a dashed card shows where an outcome climbs to at the highest level.</p>
+    </div>
+    <div class="ladder" data-pattern="layers-ladder" role="img" aria-label="Six rungs from remember to create. Create holds two outcomes, evaluate two, analyse two, understand one, and remember none.">
+      <div class="rung"><span>Create<small>make something new</small></span><div class="chips"><span class="chip"><b>Generate</b> several ideas that differ in kind, then choose one</span><span class="chip"><b>Compose</b> a short message, answer first, for the person who has to act</span></div></div>
+      <div class="rung"><span>Evaluate<small>judge and defend</small></span><div class="chips"><span class="chip"><b>Justify</b> the design by saying what it gives up, in the problem's own numbers</span><span class="chip"><b>Test</b> their own design against new facts and criticism, then change it or hold it with a reason</span><span class="chip ghost">Tell the request from the real problem: at class 11 and 12, also choose which problem is worth solving</span></div></div>
+      <div class="rung"><span>Analyse<small>take apart, find causes</small></span><div class="chips"><span class="chip"><b>Find</b> who is stuck and what they lose, including the quiet person nobody asked</span><span class="chip"><b>Distinguish</b> what was asked for and the real problem, and prove the cause with a number</span><span class="chip ghost">Explain how parts fit and move: at class 11 and 12</span></div></div>
+      <div class="rung"><span>Apply<small>use in a new case</small></span><div class="chips"><span class="none" style="color:var(--muted);font-size:.9rem">At class 3 to 5, most units begin at understand or apply, as section 3 shows.</span></div></div>
+      <div class="rung"><span>Understand<small>explain in own words</small></span><div class="chips"><span class="chip"><b>Explain</b> how an object's parts fit and move, and how its form guides the eye</span></div></div>
+      <div class="rung empty"><span>Remember<small>recall facts</small></span><div class="chips"></div></div>
+    </div>
+    <p>Each outcome is marked at four depths, from what is plain on the page to one step beyond a real design move.</p>
+    <p><b>Remembering is never marked.</b> NDO marks on meaning, in any language, and the name of an idea earns nothing. A student who has never heard "root cause" but says "the real problem is that the shelf is too high for the small children" gets the full mark.</p>
+    <p class="means">The level given to each verb is the writing team's own reading, offered for the reviewer to check. The NDO files do not tag Bloom levels.</p>
+    <p class="open">Six abilities NDO wants can't be seen on a paper: taking feedback, owning a mistake, following through, working with others, taste and craft, and starting things unasked. The plan is for later rounds to look for them (a judged drawing and talk at the regional round, a portfolio at the national round). A team task at the finals is undecided.</p>
+  </div>
+</section>
+
+<section class="band" id="q3">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">3 of 10</p>
+      <h2>How does one NDO unit go deeper as a student moves from class 3 to class 12?</h2>
+      <p class="answer"><b>Every level meets the same ideas, and each level asks for a harder move with them.</b> This is a spiral curriculum, the shape Jerome Bruner described, and the one CBSE, the US science standards, England and Australia use for their own subjects.</p>
+      <p class="means">The unit shown is Root cause. Each block's height is its level of thinking on the ladder above: apply, analyse, analyse, evaluate.</p>
+    </div>
+    <div class="stair" data-pattern="stair-of-levels" role="img" aria-label="Four blocks rising left to right for Explorer, Maker, Detective and Pioneer, at apply, analyse, analyse and evaluate.">
+      <div class="step"><div class="block" style="height:90px;margin-top:80px">Apply<small>Bloom level 3</small></div><span class="who">Explorer · class 3 to 5</span><p>Can <b>ask "why?" twice</b> and count one thing on the page.</p></div>
+      <div class="step"><div class="block" style="height:130px;margin-top:40px">Analyse<small>Bloom level 4</small></div><span class="who">Maker · class 6 to 8</span><p>Can <b>prove why it happens</b> with a rate or a total.</p></div>
+      <div class="step"><div class="block" style="height:130px;margin-top:40px">Analyse<small>Bloom level 4</small></div><span class="who">Detective · class 9 and 10</span><p>Can <b>trace the root</b> that explains the page's numbers.</p></div>
+      <div class="step peak"><div class="block" style="height:170px">Evaluate<small>Bloom level 5</small></div><span class="who">Pioneer · class 11 and 12</span><p>Can <b>rank causes</b> by how much of the problem each one explains.</p></div>
+    </div>
+    <p>Every one of the 24 units has a line like this for each level, written as "the student can..." with one action verb. <b>Some units widen instead of climbing:</b> the journey map goes from one person's day at class 3 to everyone the system touches at class 12, at the same level of thinking.</p>
+    <p>A student can join NDO at any level, so a class 9 student may start at Detective. <b>Each level's book starts from zero:</b> the first worked example in every unit quickly carries the basic move from the levels below before it teaches the new one.</p>
+  </div>
+</section>
+
+<section class="band" id="q4">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">4 of 10</p>
+      <h2>Which NDO units feed which part of the mark, so that nothing is taught without a reason?</h2>
+      <p class="answer"><b>Each unit feeds one or two of the seven parts of the mark, and each part is fed by at least two units.</b> A unit that fed nothing would be cut, and a part with no unit would be marking what nobody taught.</p>
+      <p class="means">Each cord joins a unit on the left, grouped by the part of the book it sits in, to the part of the mark it prepares for on the right. Units with two cords feed two parts.</p>
+    </div>
+    <div class="board has-twin" id="board" data-pattern="switchboard" role="img" aria-label="Twenty-two units on the left joined by cords to seven parts of the mark on the right.">
+      <svg class="board-cords" id="cords" aria-hidden="true"></svg>
+      <div class="plugs">
+        <span class="grp">Start here</span>
+        <span class="plug" data-to="notice">Draw to think</span>
+        <span class="grp">Whose problem is it, really?</span>
+        <span class="plug" data-to="notice">Journey map</span>
+        <span class="plug" data-to="notice">Stakeholders</span>
+        <span class="plug" data-to="notice">Point of view</span>
+        <span class="plug" data-to="frame">Root cause</span>
+        <span class="plug" data-to="frame">Reframing</span>
+        <span class="plug" data-to="notice frame">Assumptions</span>
+        <span class="grp">What could we do about it?</span>
+        <span class="plug" data-to="generate">Go wide, then choose</span>
+        <span class="plug" data-to="generate">Product, process, policy</span>
+        <span class="plug" data-to="generate shape">Borrow and subtract</span>
+        <span class="plug" data-to="shape">Criteria and constraints</span>
+        <span class="plug" data-to="shape">Trade-offs</span>
+        <span class="plug" data-to="shape test">Prototype to learn</span>
+        <span class="grp">Give it a body</span>
+        <span class="plug" data-to="comm look">Form and order</span>
+        <span class="plug" data-to="look">How it works</span>
+        <span class="plug" data-to="shape">Finish it</span>
+        <span class="grp">Will it hold?</span>
+        <span class="plug" data-to="test">Pre-mortem</span>
+        <span class="plug" data-to="test">Affordances</span>
+        <span class="plug" data-to="test">Second-order effects</span>
+        <span class="plug" data-to="frame test">Go back</span>
+        <span class="grp">Will they listen?</span>
+        <span class="plug" data-to="comm">Audience first</span>
+        <span class="plug" data-to="comm">Answer first</span>
+        <span class="plug" data-to="comm">Show, don't tell</span>
+      </div>
+      <div class="sockets">
+        <div class="socket" id="s-notice"><i class="hole"></i><b>Notice</b><span>sees who is stuck and what they lose</span></div>
+        <div class="socket" id="s-frame"><i class="hole"></i><b>Frame</b><span>says what is really wrong, behind the request</span></div>
+        <div class="socket" id="s-generate"><i class="hole"></i><b>Generate</b><span>goes wide before choosing</span></div>
+        <div class="socket" id="s-shape"><i class="hole"></i><b>Shape</b><span>makes one idea real, and honest about its cost</span></div>
+        <div class="socket" id="s-test"><i class="hole"></i><b>Test and revise</b><span>tries to break their own design</span></div>
+        <div class="socket" id="s-comm"><i class="hole"></i><b>Communicate</b><span>tells the decision-maker what they need</span></div>
+        <div class="socket" id="s-look"><i class="hole"></i><b>How it works and looks</b><span>knows how things are made, move and read</span></div>
+      </div>
+    </div>
+    <div class="twin">
+      <dl>
+        <div><dt>Notice</dt><dd>Draw to think, Journey map, Stakeholders, Point of view, Assumptions</dd></div>
+        <div><dt>Frame</dt><dd>Root cause, Reframing, Assumptions, Go back</dd></div>
+        <div><dt>Generate</dt><dd>Go wide then choose; Product, process, policy; Borrow and subtract</dd></div>
+        <div><dt>Shape</dt><dd>Borrow and subtract, Criteria and constraints, Trade-offs, Prototype to learn, Finish it</dd></div>
+        <div><dt>Test and revise</dt><dd>Prototype to learn, Pre-mortem, Affordances, Second-order effects, Go back</dd></div>
+        <div><dt>Communicate</dt><dd>Form and order, Audience first, Answer first, Show don't tell</dd></div>
+        <div><dt>How it works and looks</dt><dd>Form and order, How it works</dd></div>
+      </dl>
+    </div>
+    <p>Two units feed no part of the mark on purpose. <b>"How a problem page works"</b> teaches the format of the exam itself. <b>"Whole problems"</b>, at the end of every book, mixes all seven parts in full practice problems.</p>
+    <p>Students never see these seven names. <b>They see each idea's everyday name and the question it answers;</b> the link to the mark lives only with teachers and writers, so nobody can score by repeating marking words.</p>
+  </div>
+</section>
+
+<section class="band" id="q5">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">5 of 10</p>
+      <h2>At which NDO level is each idea first taught, practised, mastered and tested?</h2>
+      <p class="answer"><b>Most ideas are introduced at class 3 to 5 or class 6 to 8, practised at each level after, mastered at class 11 and 12, and tested at most levels that teach them.</b> The gaps between teaching and testing are listed below the grid.</p>
+      <p class="means">The grid follows the curriculum-mapping code used by universities such as Carleton: I for introduced, R for reinforced, M for mastered. A dot means that level's paper has marks for it. A dashed red edge marks a gap described below the grid.</p>
+    </div>
+    <div class="legend"><span><i style="background:var(--tint-2)">I</i>Introduced: first level with the unit</span><span><i style="background:var(--tint-1)">R</i>Reinforced: the outcome deepens</span><span><i style="background:var(--brand);color:var(--brand-ink)">M</i>Mastered: the deepest outcome</span><span><i style="background:var(--soft);position:relative">●</i>Tested on that level's paper</span></div>
+    <div class="scroll" data-pattern="irma-grid">
+      <table class="irma">
+        <thead><tr><th></th><th>Explorer<br>class 3-5</th><th>Maker<br>class 6-8</th><th>Detective<br>class 9-10</th><th>Pioneer<br>class 11-12</th></tr></thead>
+        <tbody>
+          <tr><th class="part" colspan="5">Start here</th></tr>
+          <tr><th class="u">How a problem page works</th><td class="I">I</td><td class="R">R</td><td class="R">R</td><td class="R">R</td></tr>
+          <tr><th class="u">Draw to think</th><td class="I gap">I</td><td class="R gap">R</td><td class="R gap">R</td><td class="M gap">M</td></tr>
+          <tr><th class="part" colspan="5">Whose problem is it, really?</th></tr>
+          <tr><th class="u">Journey map</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Stakeholders</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Point of view</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Root cause</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Reframing</th><td class="no">·</td><td class="I A">I</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Assumptions</th><td class="no">·</td><td class="I A">I</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="part" colspan="5">What could we do about it?</th></tr>
+          <tr><th class="u">Go wide, then choose</th><td class="I A gap">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Product, process, policy</th><td class="no">·</td><td class="I A">I</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Borrow and subtract</th><td class="I">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Criteria and constraints</th><td class="no">·</td><td class="I A">I</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Trade-offs</th><td class="I">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Prototype to learn</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="part" colspan="5">Give it a body</th></tr>
+          <tr><th class="u">Form and order</th><td class="I A gap">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">How it works</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Finish it</th><td class="no">·</td><td class="I A">I</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="part" colspan="5">Will it hold?</th></tr>
+          <tr><th class="u">Pre-mortem</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Affordances</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Second-order effects</th><td class="I A gap">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Go back</th><td class="no">·</td><td class="no">·</td><td class="I A gap">I</td><td class="M gap">M</td></tr>
+          <tr><th class="part" colspan="5">Will they listen?</th></tr>
+          <tr><th class="u">Audience first</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Answer first</th><td class="no">·</td><td class="I A">I</td><td class="R A">R</td><td class="M A">M</td></tr>
+          <tr><th class="u">Show, don't tell</th><td class="no">·</td><td class="I A">I</td><td class="R A gap">R</td><td class="M A gap">M</td></tr>
+          <tr><th class="part" colspan="5">Whole problems</th></tr>
+          <tr><th class="u">Mixed problems, practice round</th><td class="I A">I</td><td class="R A">R</td><td class="R A">R</td><td class="M A">M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols2">
+      <div>
+        <h3>Taught, but not yet marked</h3>
+        <ul>
+          <li><b>Draw to think, at every level.</b> Drawings are recorded but not scored until the adult markers in the trial show they agree on them.</li>
+          <li><b>Go back, at class 11 and 12:</b> finding causes that feed each other and where to push. No marking item names it yet.</li>
+          <li><b>Go back, at class 9 and 10:</b> one design file marks "rethinks the problem after an idea" from this level, and the current marking scheme only from class 11.</li>
+          <li><b>Show, don't tell, at class 9 to 12:</b> nothing marks putting what matters where the eye lands, or one picture carrying the decision.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Marked, but not yet taught at that level</h3>
+        <ul>
+          <li><b>"Will the problem grow or settle?" at class 3 to 5.</b> A new marking item asks it, while the book first teaches reading a trend at class 6.</li>
+          <li><b>"The best two ideas differ in kind" at class 3 to 5,</b> if the paper uses that wording: the three kinds of idea are taught from class 6.</li>
+          <li><b>"Which sign reads at a glance" at class 3 to 5:</b> signs are first taught at class 6.</li>
+          <li><b>Two items with no clear lesson at any level:</b> the numbered drawing where each part serves a need, and naming a weakness in one's own design.</li>
+        </ul>
+      </div>
+    </div>
+    <p>Mastered means the deepest outcome in the books. It doesn't yet mean a student has shown mastery, and a student who leaves after class 10 never reaches it.</p>
+    <p class="open">Papers for Explorer, class 3 to 5, and Maker, class 6 to 8, aren't written yet, so their dots show where the marking scheme says an item applies. Only the class 9 to 10 and class 11 to 12 papers exist.</p>
+  </div>
+</section>
+
+<section class="band" id="q6">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">6 of 10</p>
+      <h2>How does each NDO unit teach: from examples to the idea, or from the idea to examples?</h2>
+      <p class="answer"><b>Both, in turn, three times over.</b> Each unit's six steps zigzag: an example comes first and the idea is drawn from it, then the student applies that idea to a new case.</p>
+      <p class="means">Steps on the left are inductive: the student meets cases first and reaches the idea. Steps on the right are deductive: the student starts from the idea and uses it.</p>
+    </div>
+    <div class="sides" aria-hidden="true"><span>from examples to the idea</span><span>from the idea to examples</span></div>
+    <div class="snake" id="snake" data-pattern="snake-of-stops">
+      <svg class="snake-line" id="snakeline" aria-hidden="true"></svg>
+      <div class="stop ind"><span class="knot">1</span><span class="dir">Inductive</span><h3>A small worked example</h3><p>A made-up student, who appears in every unit of the book, meets a tiny problem. The move is shown first and <b>named only after it is seen</b>.</p></div>
+      <div class="stop ded"><span class="knot">2</span><span class="dir">Deductive</span><h3>A close twin</h3><p>A similar small problem, at most one step harder. The student <b>applies the idea just named</b> and explains why in one line.</p></div>
+      <div class="stop ind"><span class="knot">3</span><span class="dir">Inductive</span><h3>The big problem, solved for them</h3><p>The student <b>tries first</b>, choosing which clues to open, then sees the solution beside the made-up student's wrong turn.</p></div>
+      <div class="stop ded"><span class="knot">4</span><span class="dir">Deductive</span><h3>Their own bigger problem</h3><p>A new problem of the same size, from a different family of problems, <b>worked by the student alone</b> with hints on request.</p></div>
+      <div class="stop ind"><span class="knot">5</span><span class="dir">Inductive</span><h3>A summary in questions</h3><p>The student <b>states the general rule</b> as three to five questions to ask next time, never as steps to follow.</p></div>
+      <div class="stop ded"><span class="knot">6</span><span class="dir">Deductive</span><h3>A mixed problem, then challenges</h3><p>The idea is <b>used alongside earlier units</b>, then on optional harder problems.</p></div>
+    </div>
+    <p>The balance follows the research. Prince and Felder's 2006 review of inductive teaching found it works at least as well as deductive teaching across many outcomes, and that real teaching is never purely one or the other. Schwartz and Bransford's 1998 paper "A time for telling" adds that <b>telling works best after students have first wrestled with a problem,</b> which is why steps 1 and 3 come before steps 2 and 4.</p>
+    <p>The reference book that goes with the course runs the other way. <b>Each chapter states the ideas on one page first, then gives examples,</b> because it is for revising, and students may not take it into the exam.</p>
+    <p class="open">The inductive and deductive label on each step is a proposal. A real adult working one sample unit is the first test of whether it holds.</p>
+  </div>
+</section>
+
+<section class="band" id="q7">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">7 of 10</p>
+      <h2>In how many different ways is an NDO student's learning checked, and who does the checking?</h2>
+      <p class="answer"><b>About twenty kinds of check across the course and the olympiad, sorted here by who marks them and whether they count.</b> Course checks help the student learn and carry no score; exam checks count toward a result.</p>
+      <p class="means">Each row is who marks: the student against a worked answer, a fixed rule, an AI model reading for meaning, or a person. A dashed red tag is not decided.</p>
+    </div>
+    <div class="sort" data-pattern="sorting-grid">
+      <div class="h">Who marks</div><div class="h">For learning, no score: in the course</div><div class="h">Counts toward a result: in the olympiad</div>
+      <div class="r">The student<small>against a worked answer</small></div>
+      <div class="c" data-l="For learning"><span class="it">Mixed problem after each unit</span><span class="it">Optional harder challenges</span></div>
+      <div class="c" data-l="Counts"><span class="none">None</span></div>
+      <div class="r">A fixed rule<small>marked automatically</small></div>
+      <div class="c" data-l="For learning"><span class="it">Choices in a similar problem just after the example</span></div>
+      <div class="c" data-l="Counts"><span class="it sum">Taps and choices</span><span class="it sum">Putting things in order</span><span class="it sum">Numbered drawing</span><span class="it sum">Twist: new facts arrive</span><span class="it sum">Critique card: someone criticises the design</span><span class="it sum">Picture items on mechanisms and form</span></div>
+      <div class="r">An AI model<small>reading for meaning, any language</small></div>
+      <div class="c" data-l="For learning"><span class="it">Check problem to skip a unit, with a two-minute follow-up</span></div>
+      <div class="c" data-l="Counts"><span class="it sum">The part done at home, unsupervised, spoken aloud</span><span class="it sum">Short typed answers</span><span class="it sum">Labelled sketch</span><span class="it sum">Final message to the decision-maker</span></div>
+      <div class="r">A person<small>a marker or a panel</small></div>
+      <div class="c" data-l="For learning"><span class="it opn">Who marks the student's own problem and the practice round</span></div>
+      <div class="c" data-l="Counts"><span class="it sum">Answers near a medal line</span><span class="it sum">Unusual strong answers</span><span class="it sum">Judged drawing, model and talk at the regional round</span><span class="it sum">Portfolio at the national round</span><span class="it opn">Team task at the finals</span></div>
+    </div>
+    <p>The part done at home has no supervision, so <b>it counts for at most a quarter of any part of the mark.</b> The school part is supervised and carries the rest.</p>
+    <p>Before any child sits a paper, <b>design educators sit and mark the papers themselves</b>, blind and with a reason for every mark. The automatic marking passes only if it agrees with them as well as they agree with each other.</p>
+  </div>
+</section>
+
+<section class="band" id="q8">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">8 of 10</p>
+      <h2>How much of an NDO paper's 100 marks does each of the seven abilities carry at each level?</h2>
+      <p class="answer"><b>The weight shifts with age: noticing and ideas count most for young students, framing and testing for older ones.</b> Shape and "how it works and looks" stay the same at every level.</p>
+      <p class="means">Each bar is one level's 100 marks, and each tile's width is its share. Numbers are the marking scheme now being tried with adult markers.</p>
+    </div>
+    <div class="tiles" data-pattern="proportional-tiles" role="img" aria-label="Four bars of 100 marks. Notice shrinks from 25 to 10 across levels; Frame grows from 10 to 20; Generate shrinks from 25 to 10; Shape stays 15; Test and revise grows from 10 to 20; Communicate grows from 5 to 15; How it works and looks stays 10.">
+      <div class="tile-row"><span>Explorer<small>class 3 to 5</small></span><div class="bar"><i class="c1" style="flex:25"><b>25</b>Notice</i><i class="c2" style="flex:10"><b>10</b>Frame</i><i class="c3" style="flex:25"><b>25</b>Generate</i><i class="c4" style="flex:15"><b>15</b>Shape</i><i class="c5" style="flex:10"><b>10</b>Test</i><i class="c6" style="flex:5"><b>5</b></i><i class="c7" style="flex:10"><b>10</b>Works</i></div></div>
+      <div class="tile-row"><span>Maker<small>class 6 to 8</small></span><div class="bar"><i class="c1" style="flex:20"><b>20</b>Notice</i><i class="c2" style="flex:15"><b>15</b>Frame</i><i class="c3" style="flex:20"><b>20</b>Generate</i><i class="c4" style="flex:15"><b>15</b>Shape</i><i class="c5" style="flex:10"><b>10</b>Test</i><i class="c6" style="flex:10"><b>10</b>Comm.</i><i class="c7" style="flex:10"><b>10</b>Works</i></div></div>
+      <div class="tile-row"><span>Detective<small>class 9 and 10</small></span><div class="bar"><i class="c1" style="flex:15"><b>15</b>Notice</i><i class="c2" style="flex:20"><b>20</b>Frame</i><i class="c3" style="flex:15"><b>15</b>Generate</i><i class="c4" style="flex:15"><b>15</b>Shape</i><i class="c5" style="flex:15"><b>15</b>Test</i><i class="c6" style="flex:10"><b>10</b>Comm.</i><i class="c7" style="flex:10"><b>10</b>Works</i></div></div>
+      <div class="tile-row"><span>Pioneer<small>class 11 and 12</small></span><div class="bar"><i class="c1" style="flex:10"><b>10</b>Notice</i><i class="c2" style="flex:20"><b>20</b>Frame</i><i class="c3" style="flex:10"><b>10</b>Generate</i><i class="c4" style="flex:15"><b>15</b>Shape</i><i class="c5" style="flex:20"><b>20</b>Test</i><i class="c6" style="flex:15"><b>15</b>Comm.</i><i class="c7" style="flex:10"><b>10</b>Works</i></div></div>
+    </div>
+    <div class="tile-key">
+      <span><b>Notice</b>who is stuck and what they lose</span>
+      <span><b>Frame</b>what is really wrong</span>
+      <span><b>Generate</b>ideas that differ in kind</span>
+      <span><b>Shape</b>one idea made real, with its cost</span>
+      <span><b>Test</b>tries to break their own design</span>
+      <span><b>Comm.</b>Communicate to the person who acts</span>
+      <span><b>Works</b>how things work and look</span>
+    </div>
+    <p>Within each part, <b>each problem hides answers at four depths:</b> on the page, joining two clues or counting, a real design move such as asking why a rule exists, and one step beyond that. Deeper answers earn more, so a strong student can still stand out at the top.</p>
+    <p class="open">A proposal moves 5 marks at every level from Generate to "how it works and looks", spent on picture items about form, so that seeing and form count for more. It waits for the result of the adult trial.</p>
+  </div>
+</section>
+
+<section class="band" id="q9">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">9 of 10</p>
+      <h2>How will one finished NDO unit look once its outcome, steps and marks are filled in?</h2>
+      <p class="answer"><b>Every unit is one record that holds its outcome, its six steps with their teaching direction, and the marks it prepares for.</b> The course and the reference book are both printed from that one record, so they never drift apart.</p>
+    </div>
+    <div class="split" data-pattern="real-thing-built">
+      <div class="sheet"><div class="sheet-bar"><span>Class 9 to 10 book · Whose problem is it? · unit 5</span><span>Example view</span></div>
+        <div class="sheet-body">
+          <h3>Is what they asked for really what they need?</h3>
+          <div class="field"><span>Idea</span><span>Reframing, with "How might we...?"</span></div>
+          <div class="field"><span>Outcome</span><span>The student can <b>recognise a request as someone's guessed fix</b>, and write a "How might we...?" question that leaves room for many answers.</span><i class="num">1</i></div>
+          <div class="field"><span>Carried from below</span><span>Say the problem in your own words.</span></div>
+          <div class="field"><span>Six steps</span><ol>
+            <li>Tiny example with the made-up student<span class="d">inductive</span></li>
+            <li>Close twin<span class="d dd">deductive</span></li>
+            <li>The big problem: try, then see<span class="d">inductive</span></li>
+            <li>Their own bigger problem<span class="d dd">deductive</span></li>
+            <li>Summary as questions<span class="d">inductive</span></li>
+            <li>Mixed problem, then challenges<span class="d dd">deductive</span></li></ol><i class="num">2</i></div>
+          <div class="field"><span>Prepares for</span><span>Frame: tells the request from the real problem; writes a real "How might we...?" that reaches the cause. A solution dressed up as a question scores nothing.</span><i class="num">3</i></div>
+          <div class="field"><span>Check problem</span><span>A short problem the student may try first to skip the unit.</span></div>
+        </div></div>
+      <ol class="key">
+        <li><p><b>The outcome is copied word for word from the syllabus</b> for that level, so the map, the book and the marking scheme all use one sentence.</p></li>
+        <li><p><b>Each step carries its teaching direction,</b> so a reviewer can see the balance of examples and rules unit by unit.</p></li>
+        <li><p><b>The marks it prepares for are written in plain words,</b> and stay with teachers and writers. Students see only the title question and the idea's name.</p></li>
+      </ol>
+    </div>
+    <p class="open">This unit hasn't been written yet. It is the first sample unit planned, and the title question shown is a draft.</p>
+  </div>
+</section>
+
+<section class="band" id="q10">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">10 of 10</p>
+      <h2>How will the NDO team know the curriculum works before any child sits the olympiad?</h2>
+      <p class="answer"><b>Some checks are done, some run next with adults, and the real proof comes from a pilot with children.</b> Each check can send a unit or a mark back to be changed.</p>
+      <p class="means">Solid boxes are done, dashed boxes run next, and dotted boxes come later.</p>
+    </div>
+    <div class="horizon" data-pattern="now-next-later">
+      <div class="band-h now"><h3>Done</h3><ul>
+        <li><span class="ok">Passed</span>A script checks the book order: <b>no idea is used before it is taught,</b> at all four levels.</li>
+        <li><span class="ok">Done</span>A reviewer who had not seen the book walked the order as a class 4, a class 7 and a class 9 student; all its fixes are in.</li>
+        <li><span class="gp">Gaps found</span>Every unit is mapped to a mark in sections 4 and 5, and the gaps are listed for this review.</li>
+      </ul></div>
+      <div class="band-h next"><h3>Next</h3><ul>
+        <li>Design educators sit and mark the class 9 to 10 and class 11 to 12 papers, blind, with reasons.</li>
+        <li>One adult works one sample unit with a timer, then explains the idea back and solves the check problem.</li>
+        <li>The course text must read <b>more simply than the Udyaan course</b>, an earlier course Ash wrote. Udyaan averages 12 words a sentence at about a grade 4 reading level; the bar is its easiest quarter: grade 3.9 or lower, 11 words a sentence or fewer, none over 30.</li>
+      </ul></div>
+      <div class="band-h later"><h3>Later</h3><ul>
+        <li>A pilot with children at each level.</li>
+        <li>A student who learned the course well should land near 80 of 100, with gifted students clearly above.</li>
+        <li>Students who never took the course must still be able to reach the top.</li>
+      </ul></div>
+    </div>
+    <p>The last check guards the purpose. <b>If students who never took the course can't reach the top, the problems are testing the course instead of design,</b> and the problems change.</p>
+  </div>
+</section>
+
+<section class="band soft" id="open">
+  <div class="wrap">
+    <h2 data-label>Still open</h2>
+    <ul class="open-list">
+      <li><b>Hours.</b> The core path aims at about 11 hours per level. The real number comes from timing the first sample unit.</li>
+      <li><b>Ages.</b> Almost no research tests design learning in children aged 8 to 17, so each age claim on this page stays a guess until the pilot.</li>
+      <li><b>The Bloom levels on each outcome</b> are the writing team's reading, for the reviewer to correct.</li>
+      <li><b>The voice for class 3 to 8.</b> Classes 9 to 12 use the plain voice of an earlier course; a voice for younger readers is still to be written and tried.</li>
+      <li><b>What counts as passing a level.</b> Medals go to the top three per level per round, with certificates for strong students below; the score line for each is still to be set.</li>
+      <li><b>Teachers.</b> Each unit has a teacher layer, written after the student sample units.</li>
+      <li><b>Access.</b> Answers are marked in any language and in the student's own words. Language versions and read-aloud audio come after the English sample units; support for students with disabilities is still to be planned.</li>
+      <li><b>Frugal design</b>, meaning repair, reuse and scarce materials, hasn't been researched yet, and may belong inside the "Borrow and subtract" unit.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="decide">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">For the review</p>
+      <h2>What does the NDO team need the academic reviewer to decide about this curriculum design?</h2>
+      <p class="answer"><b>Three choices, each with the team's pick circled.</b> The team updates the map, the unit template and the marking scheme the week after the review.</p>
+    </div>
+    <div class="slips" data-pattern="decision-slips">
+      <div class="slip">
+        <div><span class="n">Decision 1</span><h3>Do the six steps balance learning from examples and learning from a stated idea in the right way?</h3></div>
+        <ul class="opts">
+          <li class="pick"><span class="ringed">Keep the zigzag of three inductive and three deductive steps, and test it on the sample unit<svg class="pen-ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M24 50 C 6 40, 8 16, 46 9 C 92 1, 160 3, 188 18 C 204 30, 186 52, 128 56 C 84 59, 40 57, 20 44"/></svg></span><span class="why">Team's pick: it matches the research, and one timed unit shows whether it holds.</span></li>
+          <li>More stated rules first for class 3 to 5, where children need more showing</li>
+          <li>More inductive steps at class 11 and 12, where students can find the idea alone</li>
+        </ul>
+      </div>
+      <div class="slip">
+        <div><span class="n">Decision 2</span><h3>Where the map shows a gap between teaching and marking, which side changes?</h3></div>
+        <ul class="opts">
+          <li class="pick"><span class="ringed">Decide gap by gap, after the adult trial<svg class="pen-ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M24 50 C 6 40, 8 16, 46 9 C 92 1, 160 3, 188 18 C 204 30, 186 52, 128 56 C 84 59, 40 57, 20 44"/></svg></span><span class="why">Team's pick: the trial shows which marks educators agree on before anything moves.</span></li>
+          <li>Change the marks to match what is taught</li>
+          <li>Teach the missing ideas earlier to match the marks</li>
+        </ul>
+      </div>
+      <div class="slip">
+        <div><span class="n">Decision 3</span><h3>Should this curriculum map be the standing record that each new version must update?</h3></div>
+        <ul class="opts">
+          <li class="pick"><span class="ringed">Yes: no change to a unit or a mark ships without its row in the map<svg class="pen-ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M24 50 C 6 40, 8 16, 46 9 C 92 1, 160 3, 188 18 C 204 30, 186 52, 128 56 C 84 59, 40 57, 20 44"/></svg></span><span class="why">Team's pick: it keeps teaching and marking from drifting apart.</span></li>
+          <li>Review the map once a year</li>
+          <li>Keep the map only for the first version</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><p>Sources: Wiggins and McTighe on backward design; Biggs on constructive alignment; Carleton University and UNSW on curriculum mapping; Prince and Felder, "Inductive teaching and learning methods", 2006. The unit shown in section 9 is a draft example. Prepared by Ash for the NDO curriculum review.</p></div></footer>
+
+<script>
+(function () {
+  function cords() {
+    var board = document.getElementById('board'), svg = document.getElementById('cords');
+    if (!board || getComputedStyle(board).display === 'none') return;
+    var b = board.getBoundingClientRect(), out = '';
+    board.querySelectorAll('[data-to]').forEach(function (p) {
+      var a = p.getBoundingClientRect();
+      p.dataset.to.split(' ').forEach(function (t) {
+        var s = document.querySelector('#s-' + t + ' .hole'); if (!s) return;
+        var z = s.getBoundingClientRect();
+        var x1 = a.right + 1 - b.left, y1 = a.top + a.height / 2 - b.top, x2 = z.left + z.width / 2 - b.left, y2 = z.top + z.height / 2 - b.top, mx = (x2 - x1) / 2;
+        out += '<path class="cord" d="M' + x1 + ' ' + y1 + ' C ' + (x1 + mx) + ' ' + y1 + ', ' + (x2 - mx) + ' ' + y2 + ', ' + x2 + ' ' + y2 + '"/>';
+      });
+    });
+    svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height); svg.innerHTML = out;
+  }
+  function snake() {
+    var w = document.getElementById('snake'), svg = document.getElementById('snakeline');
+    if (!w || getComputedStyle(svg).display === 'none') return;
+    var b = w.getBoundingClientRect(), pts = [];
+    w.querySelectorAll('.knot').forEach(function (k) { var r = k.getBoundingClientRect(); pts.push([r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top]); });
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length; i++) { var p = pts[i - 1], q = pts[i], my = (p[1] + q[1]) / 2; d += ' C ' + p[0] + ' ' + my + ', ' + q[0] + ' ' + my + ', ' + q[0] + ' ' + q[1]; }
+    svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height);
+    svg.innerHTML = '<path class="ln guide" d="' + d + '"/><path class="ln" style="opacity:.55" d="' + d + '"/>';
+  }
+  function draw() { cords(); snake(); }
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 120); });
+  draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
