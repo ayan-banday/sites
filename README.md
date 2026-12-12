@@ -2,6 +2,8 @@
 
 Public pages, served by GitHub Pages at https://ayan-banday.github.io/sites/
 
+- `who-decides-what-nature-is-for/`: Who Decides What Nature Is For?, Ash's team case study report for Additional English CA-5 (Module 3, ecocentrism vs anthropocentrism) on the Yellowstone wolves and the eradication of smallpox, in the case study report format. A button on the page opens the slides.
+- `who-decides-what-nature-is-for/slides/`: the 13 matching presentation slides (arrow keys; turn a phone sideways).
 - `how-the-ndo-curriculum-is-designed/`: How the NDO Curriculum Is Designed, a brief for academic review of the National Design Olympiad curriculum: backward design, outcomes on a Bloom ladder, the curriculum map (introduced, reinforced, mastered, tested), inductive and deductive steps, assessment types, mark weights and three decisions.
 - `chatform-demo-day/`: chatform, Demo Day, Ash's 6-slide Design Thinking prototype deck: title, problem statement, empathy canvas, solution statement with a QR to the live chatform prototype, value proposition canvas, thank you. Arrow keys or the buttons move slides.
 - `semester-2-learning-plan/`: Semester 2 learning plan, Ash's 8-slide plan for Shradha Ma'am and Sujay sir: the courses and how each is learned, the 15 skills, the routine, the gap loop, progress levels and the two asks. Laptop: click for full screen, arrow keys; phone: one portrait column.
