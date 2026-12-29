@@ -2,6 +2,7 @@
 
 Public pages, served by GitHub Pages at https://ayan-banday.github.io/sites/
 
+- `how-the-first-rupee-curriculum-is-designed/`: How the First Rupee Curriculum Is Designed, for anyone who teaches: eleven outcomes, four levels, two rubrics, the map of 37 lessons, one lesson step by step, a comparison with the NDO curriculum, the gaps and three decisions.
 - `who-decides-what-nature-is-for/`: Who Decides What Nature Is For?, Ayan's team case study report for Additional English CA-5 (Module 3, ecocentrism vs anthropocentrism) on the Yellowstone wolves and the eradication of smallpox, in the case study report format. A button on the page opens the slides.
 - `who-decides-what-nature-is-for/slides/`: the 13 matching presentation slides (arrow keys; turn a phone sideways).
 - `how-the-ndo-curriculum-is-designed/`: How the NDO Curriculum Is Designed, a brief for academic review of the National Design Olympiad curriculum: backward design, outcomes on a Bloom ladder, the curriculum map (introduced, reinforced, mastered, tested), inductive and deductive steps, assessment types, mark weights and three decisions.
